@@ -1,5 +1,6 @@
 import { Router } from "express";
 import usuarioRoutes from "./api/components/usuario/routes.js";
+import categoriaRoutes from "./api/components/categoria/routes.js";
 import localRoutes from "./api/components/local/routes.js";
 
 // Router general: cada componente agrega acá una sola línea, por ejemplo
@@ -11,6 +12,7 @@ router.get("/salud", (_req, res) => {
 });
 
 router.use("/auth", usuarioRoutes);
+router.use("/categorias", categoriaRoutes);
 router.use("/locales", localRoutes);
 
 export default router;
