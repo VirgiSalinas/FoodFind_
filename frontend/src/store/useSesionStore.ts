@@ -6,7 +6,7 @@ export type Usuario = {
   id: string;
   nombre: string;
   email: string;
-  rol: string;
+  rol: "usuario" | "admin";
 };
 
 // Lo que guarda el store: datos + acciones que los cambian
