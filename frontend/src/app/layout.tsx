@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Amaranth, Nunito_Sans, Poppins } from "next/font/google";
 import "./globals.css";
+import HidratarSesion from "@/components/HidratarSesion";
 
 // Amaranth: solo para el nombre KARU
 const amaranth = Amaranth({
@@ -33,7 +34,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="es"
       className={`${amaranth.variable} ${poppins.variable} ${nunitoSans.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-crema font-sans text-carbon">{children}</body>
+      <body className="min-h-full flex flex-col bg-crema font-sans text-carbon">
+      <HidratarSesion />
+      {children}
+      </body>
     </html>
   );
 }
