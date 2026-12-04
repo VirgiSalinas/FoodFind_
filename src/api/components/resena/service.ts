@@ -4,6 +4,13 @@ import * as platoDao from "../plato/dao.js";
 import * as localDao from "../local/dao.js";
 import type { CrearResenaDto, EditarResenaDto } from "./schema.js";
 
+const redondear = (n: number | null) => (n === null ? null : Math.round(n * 10) / 10);
+
+const armarPuntaje = (p: { promedio: number | null; totalResenas: number }) => ({
+  promedio: redondear(p.promedio),
+  totalResenas: p.totalResenas
+});
+
 export const crear = async (usuarioId: string, datos: CrearResenaDto) => {
   if (!(await platoDao.existe(datos.plato))){
     throw HttpError.noEncontrado("El plato no existe");
@@ -49,4 +56,23 @@ export const listarPorLocal = async (localId: string, pagina: number, limite: nu
   if (!(await localDao.buscarPorId(localId))) throw HttpError.noEncontrado("El local no existe");
   const platoIds = await platoDao.listarIds({ local: localId });
   return resenaDao.listarPorPlatos(platoIds, pagina, limite);
+};
+
+export const puntajeDePlato = async (platoId: string) => {
+  if (!(await platoDao.existe(platoId))) throw HttpError.noEncontrado("El plato no existe");
+  return armarPuntaje(await resenaDao.puntajeDePlatos([platoId]));
+};
+
+export const puntajeDeLocal = async (localId: string) => {
+  if (!(await localDao.buscarPorId(localId))) throw HttpError.noEncontrado("El local no existe");
+  const platoIds = await platoDao.listarIds({ local: localId });
+  return armarPuntaje(await resenaDao.puntajeDePlatos(platoIds));
+};
+
+export const platoDestacado = async (localId: string, categoriaId?: string) => {
+  if (!(await localDao.buscarPorId(localId))) throw HttpError.noEncontrado("El local no existe");
+  const platoIds = await platoDao.listarIds({ local: localId, categoria: categoriaId });
+  const destacado = await resenaDao.platoMasElegido(platoIds);
+  if (!destacado) throw HttpError.noEncontrado("Todavía no hay reseñas para elegir un plato destacado");
+  return { plato: destacado.plato, ...armarPuntaje(destacado) };
 };
