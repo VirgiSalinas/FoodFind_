@@ -1,92 +1,75 @@
-import { useSesionStore } from "@/store/useSesionStore";
-// Único punto de contacto entre el Frontend y el backend de KARU.
-// Todas las pantallas llaman a pedirApi en lugar de usar fetch directo.
+import axios from "axios";
+import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL;
+// Cliente del Backend. Se usa SOLO en el servidor: Server Components y Server Actions.
+// Nunca importarlo en un archivo con "use client": cookies() no existe en el navegador.
 
-// Error de un campo, tal como lo arma validarBody en el backend
-export type ErrorDeCampo = {
-    campo: string;
-    mensaje: string;
-};
-
-// Error que lanza pedirApi cuando el backend responde con un código de error
-export class ApiError extends Error {
-    status: number;
-    errores: ErrorDeCampo[];
-
-    constructor(status: number, mensaje: string, errores: ErrorDeCampo[] = []) {
-        super(mensaje);
-        this.name = "ApiError";
-        this.status = status;
-        this.errores = errores;
-    }
+if (!process.env.API_URL) {
+  throw new Error("Falta API_URL. Revisá el archivo frontend/.env.local");
 }
 
-type Opciones = {
-    method?: "GET" | "POST" | "PATCH" | "DELETE";
-    body?: unknown;
-    token?: string | null;
-};
+// Nombre de la cookie donde guardamos el token
+export const COOKIE_SESION = "karu-token";
 
-// Forma de los errores del backend: { mensaje, errores? }
-type RespuestaDeError = {
-    mensaje?: unknown;
-    errores?: unknown;
+// Login y registro no llevan token (aunque haya una cookie vieja)
+const RUTAS_SIN_TOKEN = ["/auth/login", "/auth/registro"];
+
+export const api = axios.create({
+  baseURL: process.env.API_URL,
+  timeout: 5000, // si el Backend no responde en 5 s, se corta
+});
+
+// ANTES de cada pedido: si hay cookie, agrega el token
+api.interceptors.request.use(async (config) => {
+  const sinToken = RUTAS_SIN_TOKEN.some((ruta) => config.url?.startsWith(ruta));
+  const token = (await cookies()).get(COOKIE_SESION)?.value;
+
+  if (token && !sinToken) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+  return config;
+});
+
+// DESPUÉS de cada respuesta: si mandamos token y el Backend lo rechazó (401),
+// la sesión venció → a /login. proxy.ts borra la cookie al llegar ahí (paso 8).
+api.interceptors.response.use(
+  (respuesta) => respuesta,
+  (error) => {
+    if (axios.isAxiosError(error) && error.response?.status === 401 && error.config?.headers?.Authorization) {
+      redirect("/login?sesion=vencida");
+    }
+    return Promise.reject(error);
+  }
+);
+
+// Error de un campo, tal como lo arma validarBody en el Backend
+export type ErrorDeCampo = {
+  campo: string;
+  mensaje: string;
 };
 
 const esErrorDeCampo = (valor: unknown): valor is ErrorDeCampo =>
-    typeof valor === "object" &&
-    valor !== null &&
-    "campo" in valor &&
-    "mensaje" in valor &&
-    typeof valor.campo === "string" &&
-    typeof valor.mensaje === "string";
+  typeof valor === "object" &&
+  valor !== null &&
+  "campo" in valor &&
+  "mensaje" in valor &&
+  typeof valor.campo === "string" &&
+  typeof valor.mensaje === "string";
 
-export async function pedirApi<T>(ruta: string, opciones: Opciones = {}): Promise<T> {
-    if (!API_URL) {
-        throw new Error("Falta NEXT_PUBLIC_API_URL. Revisá el archivo frontend/.env.local");
+// Convierte cualquier error de un pedido en { mensaje, errores } para mostrar en pantalla
+export function leerError(error: unknown): { mensaje: string; errores: ErrorDeCampo[] } {
+  if (axios.isAxiosError(error)) {
+    // Sin respuesta: Backend apagado, sin internet o pasaron los 5 s
+    if (!error.response) {
+      return { mensaje: "No pudimos conectarnos con el servidor. Intentá de nuevo en unos minutos.", errores: [] };
     }
 
-    const { method = "GET", body, token } = opciones;
+    const datos = error.response.data as { mensaje?: unknown; errores?: unknown } | undefined;
+    const mensaje = typeof datos?.mensaje === "string" ? datos.mensaje : "Ocurrió un error inesperado";
+    const errores = Array.isArray(datos?.errores) ? datos.errores.filter(esErrorDeCampo) : [];
+    return { mensaje, errores };
+  }
 
-    const headers: Record<string, string> = {};
-    if (body !== undefined) {
-        headers["Content-Type"] = "application/json";
-    }
-    if (token) {
-        headers["Authorization"] = `Bearer ${token}`;
-    }
-
-    let respuesta: Response;
-    try {
-        respuesta = await fetch(`${API_URL}${ruta}`, {
-            method,
-            headers,
-            body: body !== undefined ? JSON.stringify(body) : undefined,
-        });
-    } catch {
-        // fetch solo falla así si no hubo respuesta: backend apagado o sin internet
-        throw new ApiError(0, "No pudimos conectarnos con el servidor. Intentá de nuevo en unos minutos.");
-    }
-
-    // Si la respuesta no trae JSON, queda null en vez de romper
-    const datos: unknown = await respuesta.json().catch(() => null);
-
-    if (!respuesta.ok) {
-        // Mandamos un token y el backend lo rechazó: venció o no es válido.
-        // El login también responde 401, pero ahí no se manda token, así que no entra acá.
-        if (respuesta.status === 401 && token) {
-            useSesionStore.getState().cerrarSesion();
-            throw new ApiError(401, "Tu sesión venció. Ingresá de nuevo para continuar.");
-        }
-
-        const cuerpo = (datos ?? {}) as RespuestaDeError;
-        const mensaje = typeof cuerpo.mensaje === "string" ? cuerpo.mensaje : "Ocurrió un error inesperado";
-        const errores = Array.isArray(cuerpo.errores) ? cuerpo.errores.filter(esErrorDeCampo) : [];
-        throw new ApiError(respuesta.status, mensaje, errores);
-    }
-
-
-    return datos as T;
+  return { mensaje: "Ocurrió un error inesperado", errores: [] };
 }
