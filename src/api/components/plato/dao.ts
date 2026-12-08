@@ -7,3 +7,14 @@ export const listarIds = async (filtro: { local: string; categoria?: string }) =
     return (await Plato.find({ local, ...(categoria && { categoria }) }).select("_id").lean()).map((plato) => plato._id.toString());
 };
 
+export const listarLocalIdsPorCategoria = async (categoria: string) => {
+    const platos = await Plato.find({ categoria }).select("local").lean();
+    const ids = platos.map((plato) => plato.local.toString());
+    return [...new Set(ids)];
+};
+
+export const listarCategoriaIdsPorLocal = async (local: string) => {
+    const platos = await Plato.find({ local }).select("categoria").lean();
+    const ids = platos.map((plato) => plato.categoria.toString());
+    return [...new Set(ids)];
+};
