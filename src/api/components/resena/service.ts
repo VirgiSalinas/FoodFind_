@@ -76,3 +76,6 @@ export const platoDestacado = async (localId: string, categoriaId?: string) => {
   if (!destacado) throw HttpError.noEncontrado("Todavía no hay reseñas para elegir un plato destacado");
   return { plato: destacado.plato, ...armarPuntaje(destacado) };
 };
+
+export const listarDeUsuario = (usuarioId: string, pagina: number, limite: number) =>
+  resenaDao.listarPorUsuario(usuarioId, pagina, limite);

@@ -41,3 +41,9 @@ export const platoDestacado = async (req: Request, res: Response) => {
     const categoria = req.query.categoria ? String(req.query.categoria) : undefined;
     res.json(await resenaService.platoDestacado(String(req.params.id), categoria));
 }
+
+export const listarMias = async (req: Request, res: Response) => {
+    const paginacion = leerPaginacion(req.query);
+    const { datos, total } = await resenaService.listarDeUsuario(req.usuario!.id, paginacion.pagina, paginacion.limite);
+    res.json(respuestaPaginada(datos, total, paginacion));
+};
