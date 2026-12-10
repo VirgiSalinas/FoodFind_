@@ -1,7 +1,22 @@
+import { cookies } from "next/headers";
 import PanelMarca from "@/components/auth/PanelMarca";
+import FormularioLogin from "@/components/auth/FormularioLogin";
 
-// Login. El formulario llega en la T11.
-export default function Login() {
+// Mensajes según cómo se llegó al login
+const AVISOS = {
+  cuentaCreada: { tipo: "exito", texto: "¡Cuenta creada! Ingresá con tu email y contraseña." },
+  sesionVencida: { tipo: "error", texto: "Tu sesión venció. Ingresá de nuevo para continuar." },
+} as const;
+
+export default async function Login({ searchParams }: PageProps<"/login">) {
+  const { cuenta, sesion } = await searchParams;
+
+  // La acción registrar deja el email en esta cookie (vence a los 5 minutos)
+  const emailRegistro = (await cookies()).get("karu-email-registro")?.value;
+
+  const aviso =
+    cuenta === "creada" ? AVISOS.cuentaCreada : sesion === "vencida" ? AVISOS.sesionVencida : undefined;
+
   return (
     <>
       <PanelMarca
@@ -15,8 +30,7 @@ export default function Login() {
         tituloMobile="¡Hola de nuevo!"
         bajadaMobile="¿Qué se te antoja hoy? Ingresá y contale a la comunidad."
       />
-      <section className="flex flex-1 items-center justify-center p-6 lg:p-12">
-        <p className="text-carbon-suave">Formulario de ingreso · En construcción (T11)</p>
+      <section className="flex flex-1 justify-center p-6 lg:items-center lg:p-12">        <FormularioLogin emailInicial={emailRegistro} aviso={aviso} />
       </section>
     </>
   );
