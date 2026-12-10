@@ -68,8 +68,24 @@ export const platoMasElegido = async (platoIds: string[]) => {
   ]);
   if (!fila) return null;
   return {
-    plato: { _id: fila.plato._id, nombre: fila.plato.nombre },
+    plato: { _id: fila.plato._id, nombre: fila.plato.nombre, descripcion:fila.plato.descripcion},
     promedio: fila.promedio,
     totalResenas: fila.total
   };
+};
+
+// Reseñas de un usuario (Mi cuenta), las más nuevas primero.
+// El plato viene con su nombre y el local al que pertenece, para el link al Detalle.
+export const listarPorUsuario = async (usuarioId: string, pagina: number, limite: number) => {
+  const filtro = { usuario: new Types.ObjectId(usuarioId) };
+  const [datos, total] = await Promise.all([
+    Resena.find(filtro)
+      .sort({ createdAt: -1 })
+      .skip((pagina - 1) * limite)
+      .limit(limite)
+      .populate({ path: "plato", select: "nombre local", populate: { path: "local", select: "nombre" } })
+      .lean(),
+    Resena.countDocuments(filtro)
+  ]);
+  return { datos, total };
 };

@@ -7,6 +7,7 @@ import { verificarToken } from "../../../middlewares/auth.js";
 
 export const resenasRouter = Router();
 
+resenasRouter.get("/mias", verificarToken, resenaController.listarMias);
 resenasRouter.post("/", verificarToken, validarBody(crearResenaSchema), resenaController.crear);
 resenasRouter.patch("/:id", verificarToken, validarId, validarBody(editarResenaSchema), resenaController.editar);
 resenasRouter.delete("/:id", verificarToken, validarId, resenaController.eliminar);
