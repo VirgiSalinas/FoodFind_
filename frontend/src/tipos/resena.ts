@@ -9,3 +9,10 @@ export type Resena = {
   createdAt: string;  // fecha en texto (ISO)
   updatedAt: string;
 };
+
+// Como la devuelve GET /api/resenas/mias (Mi cuenta).
+// usuario llega solo como id (son todas tuyas); el plato trae el local para el link al Detalle.
+export type MiResena = Omit<Resena, "usuario" | "plato"> & {
+  usuario: string;
+  plato: { _id: string; nombre: string; local: { _id: string; nombre: string } };
+};
