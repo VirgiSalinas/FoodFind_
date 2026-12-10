@@ -17,5 +17,5 @@ export type LocalConPuntaje = Local & Puntaje;
 
 // Como lo devuelve GET /api/locales/:id/destacado (el plato con más reseñas del local)
 export type PlatoDestacado = Puntaje & {
-  plato: { _id: string; nombre: string; descripcion?:string };
+  plato: { _id: string; nombre: string; descripcion?: string };
 };

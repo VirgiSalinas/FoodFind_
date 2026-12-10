@@ -68,7 +68,7 @@ export const platoMasElegido = async (platoIds: string[]) => {
   ]);
   if (!fila) return null;
   return {
-    plato: { _id: fila.plato._id, nombre: fila.plato.nombre, descripcion:fila.plato.descripcion},
+    plato: { _id: fila.plato._id, nombre: fila.plato.nombre, descripcion: fila.plato.descripcion },
     promedio: fila.promedio,
     totalResenas: fila.total
   };
