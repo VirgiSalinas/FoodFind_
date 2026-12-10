@@ -1,6 +1,19 @@
 import { Plato } from "./model.js";
+export interface FiltroPlatos {
+    local?: string;
+    categoria?: string;
+}
 
 export const existe = async (id: string) => (await Plato.exists({ _id: id })) !== null;
+
+export const buscarPorId = (id: string) => Plato.findById(id).lean();
+
+export const listar = (filtro: FiltroPlatos = {}) => {
+    const query: Record<string, string> = {};
+    if (filtro.local) query.local = filtro.local;
+    if (filtro.categoria) query.categoria = filtro.categoria;
+    return Plato.find(query).lean();
+};
 
 export const listarIds = async (filtro: { local: string; categoria?: string }) => {
     const { local, categoria } = filtro;
