@@ -30,8 +30,7 @@ export default async function Login({ searchParams }: PageProps<"/login">) {
         tituloMobile="¡Hola de nuevo!"
         bajadaMobile="¿Qué se te antoja hoy? Ingresá y contale a la comunidad."
       />
-      <section className="flex flex-1 items-center justify-center p-6 lg:p-12">
-        <FormularioLogin emailInicial={emailRegistro} aviso={aviso} />
+      <section className="flex flex-1 justify-center p-6 lg:items-center lg:p-12">        <FormularioLogin emailInicial={emailRegistro} aviso={aviso} />
       </section>
     </>
   );
