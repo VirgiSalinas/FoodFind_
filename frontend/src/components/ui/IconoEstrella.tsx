@@ -1,0 +1,8 @@
+// Estrella llena amarilla para mostrar un puntaje (no es la de puntuar: esa es T06)
+export default function IconoEstrella({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={`text-maiz ${className}`}>
+      <path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" />
+    </svg>
+  );
+}
