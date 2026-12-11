@@ -2,7 +2,7 @@ import Link from "next/link";
 import Logo from "@/components/ui/Logo";
 
 
-export default function NotFound() {
+export default function NoEncontrado() {
     return (
         <main className="flex flex-1 flex-col items-center justify-center gap-6 px-5 py-16 text-center">
             <Logo cargaInmediata />
