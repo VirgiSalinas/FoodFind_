@@ -21,11 +21,14 @@ export default function ListaMisResenas({ resenas, total }: ListaMisResenasProps
   return (
     <section aria-labelledby="titulo-mis-resenas" className="flex flex-col gap-4 lg:gap-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 id="titulo-mis-resenas" className="font-titulo text-2xl font-semibold text-verde-monte lg:text-[28px]">
+        <h2 id="titulo-mis-resenas" className="font-titulo text-2xl font-semibold text-verde-monte lg:text-4xl">
           Mis reseñas
         </h2>
         {resenas.length > 0 && (
-          <Link href="/" className="text-[15px] font-bold text-terracota-oscura hover:text-verde-monte">
+          <Link
+            href="/"
+            className="text-sm font-bold text-terracota-oscura underline underline-offset-4 hover:text-verde-monte focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracota-oscura lg:text-base"
+          >
             Reseñar otro plato
           </Link>
         )}
