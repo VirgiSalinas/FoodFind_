@@ -1,5 +1,7 @@
 import PanelMarca from "@/components/auth/PanelMarca";
-// Registro. El formulario lo hace Ceci en la T12.
+import FormularioRegistro from "@/components/auth/FormularioRegistro";
+
+// Registro (T12). Si la cuenta se crea, la acción registrar redirige a /login con el email precargado.
 export default function Registro() {
   return (
     <>
@@ -14,8 +16,8 @@ export default function Registro() {
         tituloMobile="Sumate a KARU"
         bajadaMobile="Creá tu cuenta para puntuar platos y dejar reseñas."
       />
-      <section className="flex flex-1 items-center justify-center p-6 lg:p-12">
-        <p className="text-carbon-suave">Formulario de registro · En construcción (T12)</p>
+      <section className="flex flex-1 justify-center p-6 lg:items-center lg:p-12">
+        <FormularioRegistro />
       </section>
     </>
   );
