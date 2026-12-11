@@ -9,8 +9,8 @@ export const listarLocales = async (req: Request, res: Response) => {
     if (categoria && !mongoose.isObjectIdOrHexString(categoria)) {
         throw HttpError.datosInvalidos("La categoría no es válida");
     }
-    const local = await localService.listarLocales(categoria);
-    res.status(200).json(local);
+    const locales = await localService.listarLocales(categoria);
+    res.status(200).json(locales);
 };
 
 export const obtenerPorId = async (req: Request, res: Response) => {
@@ -39,5 +39,5 @@ export const actualizar = async (req: Request, res: Response) => {
 export const eliminar = async (req: Request, res: Response) => {
     const id = req.params.id as string;
     await localService.eliminar(id);
-    res.status(200).send();
+    res.status(204).send();
 };

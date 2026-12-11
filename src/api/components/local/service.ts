@@ -4,7 +4,6 @@ import type { CrearLocalDto, ActualizarLocalDto } from "./schema.js";
 import * as platoDao from "../plato/dao.js";
 import * as categoriaDao from "../categoria/dao.js";
 import * as resenaService from "../resena/service.js";
-import { id } from "zod/locales";
 
 export const listarLocales = async (categoria?: string) => {
     if (!categoria) {
