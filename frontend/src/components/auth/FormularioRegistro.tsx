@@ -74,8 +74,8 @@ export default function FormularioRegistro() {
         error={errorDe("password")}
       />
 
-      {/* 409: el email ya tiene cuenta */}
-      {estado.emailRegistrado && (
+      {/* 409: el email ya tiene cuenta. Se va al corregir el email, como los errores de campo */}
+      {estado.emailRegistrado && !editados.includes("email") && (
         <Alerta>
           Ese email ya está registrado.{" "}
           <Link href="/login" className="font-bold underline hover:text-verde-monte">
@@ -96,8 +96,8 @@ export default function FormularioRegistro() {
           Ingresá
         </Link>
       </p>
-      {/* En mobile la cabecera verde ya tiene el botón para volver a Inicio */}
-      <Link href="/" className="hidden self-center text-sm text-carbon-suave underline hover:text-verde-monte lg:block">
+      {/* En Registro se ve también en mobile (tablero Crear cuenta · Mobile); en Login va oculto */}
+      <Link href="/" className="self-center text-sm text-carbon-suave underline hover:text-verde-monte">
         Seguir sin cuenta y explorar locales
       </Link>
     </form>
