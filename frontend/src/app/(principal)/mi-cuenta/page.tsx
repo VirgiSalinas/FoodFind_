@@ -34,8 +34,12 @@ export default async function MiCuenta() {
   }
 
   return (
-    <div className="mx-auto flex w-full max-w-[960px] flex-col gap-8 px-5 py-8 lg:gap-10 lg:px-10 lg:py-12">
-      <EncabezadoPerfil usuario={usuario} totalResenas={resenas.total} />
+    // Desktop: dos columnas como en el lienzo (perfil a la izquierda, "Mis reseñas" a la derecha).
+    // La tarjeta del perfil queda fija al bajar (sticky) para tener "Cerrar sesión" a mano.
+    <div className="mx-auto grid w-full max-w-[1440px] gap-8 px-5 py-8 lg:grid-cols-[340px_minmax(0,1fr)] lg:items-start lg:gap-10 lg:px-20 lg:py-12">
+      <div className="lg:sticky lg:top-6">
+        <EncabezadoPerfil usuario={usuario} totalResenas={resenas.total} />
+      </div>
       <ListaMisResenas resenas={resenas.datos} total={resenas.total} />
     </div>
   );
