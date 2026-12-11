@@ -6,6 +6,8 @@ export interface FiltroPlatos {
 
 export const existe = async (id: string) => (await Plato.exists({ _id: id })) !== null;
 
+export const existePorLocal = async (local: string) => (await Plato.exists({ local })) !== null;
+
 export const buscarPorId = (id: string) => Plato.findById(id).lean();
 
 export const listar = (filtro: FiltroPlatos = {}) => {
