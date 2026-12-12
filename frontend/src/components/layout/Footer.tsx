@@ -2,7 +2,7 @@ import { equipo } from "@/datos/equipo";
 
 export default function Footer() {
   return (
-    <footer className="mt-auto border-t border-[#E2D7C3] px-5 py-6 md:px-20 md:py-7">
+    <footer className="mt-auto border-t border-crema-oscura px-5 py-6 md:px-20 md:py-7">
       <div className="flex flex-col gap-2 text-[13px] text-carbon-suave md:flex-row md:items-center md:justify-between md:text-sm">
         {/* Mobile: KARU y debajo el lema. Desktop: en una fila con un punto */}
         <p className="flex flex-col md:flex-row md:items-baseline md:gap-2">
