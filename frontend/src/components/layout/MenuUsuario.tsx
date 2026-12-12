@@ -1,12 +1,14 @@
-"use client";
-
 import Link from "next/link";
-import { useSesionStore } from "@/store/useSesionStore";
+import type { Usuario } from "@/store/useSesionStore";
 import { iniciales } from "@/lib/formato";
 
-export default function MenuUsuario() {
-  const usuario = useSesionStore((estado) => estado.usuario);
+type MenuUsuarioProps = {
+  usuario: Usuario | null;
+};
 
+// Recibe el usuario que el Navbar ya leyó en el servidor. No usa hooks, así que no hace falta "use client".
+export default function MenuUsuario({ usuario }: MenuUsuarioProps) {
+  // Con sesión: avatar con iniciales + nombre (el nombre solo en desktop)
   if (usuario) {
     return (
       <Link
@@ -25,6 +27,7 @@ export default function MenuUsuario() {
     );
   }
 
+  // Sin sesión: botón "Ingresar". Mobile: círculo de 44 px solo con ícono
   return (
     <Link
       href="/login"
