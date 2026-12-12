@@ -1,4 +1,6 @@
 import { Plato } from "./model.js";
+import type { CrearPlatoDto, ActualizarPlatoDto } from "./schema.js";
+
 export interface FiltroPlatos {
     local?: string;
     categoria?: string;
@@ -8,10 +10,12 @@ export const existe = async (id: string) => (await Plato.exists({ _id: id })) !=
 
 export const existePorLocal = async (local: string) => (await Plato.exists({ local })) !== null;
 
+export const existePorCategoria = async (categoria: string) => (await Plato.exists({ categoria })) !== null;
+
 export const buscarPorId = (id: string) => Plato.findById(id).lean();
 
 export const listar = (filtro: FiltroPlatos = {}) => {
-    const query: Record<string, string> = {};
+    const query: Record<string, unknown> = {};
     if (filtro.local) query.local = filtro.local;
     if (filtro.categoria) query.categoria = filtro.categoria;
     return Plato.find(query).lean();
@@ -33,3 +37,10 @@ export const listarCategoriaIdsPorLocal = async (local: string) => {
     const ids = platos.map((plato) => plato.categoria.toString());
     return [...new Set(ids)];
 };
+
+export const crear = (datos: CrearPlatoDto) => Plato.create(datos);
+
+export const actualizarPorId = (id: string, datos: ActualizarPlatoDto) => Plato.findByIdAndUpdate(id, datos, { new: true, runValidators: true }).lean();
+
+export const eliminarPorId = (id: string) => Plato.findByIdAndDelete(id).lean();
+
