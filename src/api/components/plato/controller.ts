@@ -24,3 +24,20 @@ export const obtenerPorId = async (req: Request, res: Response) => {
     const resultado = await platoService.obtenerPorId(id);
     res.status(200).json(resultado);
 };
+
+export const crear = async (req: Request, res: Response) => {
+    const platoCreado = await platoService.crear(req.body);
+    res.status(201).json(platoCreado);
+};
+
+export const actualizar = async (req: Request, res: Response) => {
+    const id = req.params.id as string;
+    const platoActualizado = await platoService.actualizar(id, req.body);
+    res.status(200).json(platoActualizado);
+};
+
+export const eliminar = async (req: Request, res: Response) => {
+    const id = req.params.id as string;
+    await platoService.eliminar(id);
+    res.status(204).send();
+};

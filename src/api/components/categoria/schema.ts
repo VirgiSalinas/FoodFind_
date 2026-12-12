@@ -5,7 +5,10 @@ export const crearCategoriaSchema = z.object({
     icono: z.string().optional()
 });
 
-export const actualizarCategoriaSchema = crearCategoriaSchema.partial();
+export const actualizarCategoriaSchema = crearCategoriaSchema.partial()
+    .refine((data) => Object.keys(data).length > 0, {
+        message: "Debés enviar al menos un campo para actualizar",
+    });
 
 export type CrearCategoriaDto = z.infer<typeof crearCategoriaSchema>;
 
