@@ -1,5 +1,11 @@
 import PanelMarca from "@/components/auth/PanelMarca";
 import FormularioRegistro from "@/components/auth/FormularioRegistro";
+import type { Metadata } from "next";
+
+
+export const metadata: Metadata = {
+  title: "Crear cuenta · KARU",
+};
 
 // Registro (T12). Si la cuenta se crea, la acción registrar redirige a /login con el email precargado.
 export default function Registro() {

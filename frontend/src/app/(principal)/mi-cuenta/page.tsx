@@ -6,9 +6,14 @@ import type { Paginado } from "@/tipos/paginacion";
 import EncabezadoPerfil from "@/components/mi-cuenta/EncabezadoPerfil";
 import ListaMisResenas from "@/components/mi-cuenta/ListaMisResenas";
 import Alerta from "@/components/ui/Alerta";
+import type { Metadata } from "next";
 
 // El Backend devuelve como máximo 50 reseñas por página
 const LIMITE_RESENAS = 50;
+
+export const metadata: Metadata = {
+  title: "Mi cuenta · KARU",
+};
 
 // Bloque 5 (T17). Protegida por proxy.ts: sin la cookie de sesión redirige a /login.
 // Si el token venció, el interceptor de lib/api.ts manda a /login?sesion=vencida.
