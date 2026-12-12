@@ -1,10 +1,11 @@
+import { cache } from "react";
 import { cookies } from "next/headers";
 import { api, COOKIE_SESION } from "@/lib/api";
 import type { Usuario } from "@/store/useSesionStore";
 
 // Devuelve el usuario logueado, o null si no hay sesión.
 // Nunca lanza error: si algo falla, la app se muestra sin sesión.
-export async function obtenerUsuario(): Promise<Usuario | null> {
+export const obtenerUsuario = cache(async (): Promise<Usuario | null> => {
   const token = (await cookies()).get(COOKIE_SESION)?.value;
 
   // Sin cookie no hace falta preguntarle al Backend
@@ -21,4 +22,4 @@ export async function obtenerUsuario(): Promise<Usuario | null> {
     // incluida /login: si redirigiera, entraría en un bucle infinito.
     return null;
   }
-}
+});
