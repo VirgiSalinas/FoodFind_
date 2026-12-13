@@ -19,7 +19,7 @@ export const api = axios.create({
   baseURL: process.env.API_URL,
   // Render (plan gratis) se duerme tras 15 min sin uso y tarda cerca de un minuto en despertar.
   // Con 60 s, el primer pedido espera a que despierte en vez de cortarse.
-  timeout: 6000, 
+  timeout: 60000, 
 });
 
 // ANTES de cada pedido: si hay cookie, agrega el token
