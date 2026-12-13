@@ -17,7 +17,9 @@ const RUTAS_SIN_TOKEN = ["/auth/login", "/auth/registro"];
 
 export const api = axios.create({
   baseURL: process.env.API_URL,
-  timeout: 5000, // si el Backend no responde en 5 s, se corta
+  // Render (plan gratis) se duerme tras 15 min sin uso y tarda cerca de un minuto en despertar.
+  // Con 60 s, el primer pedido espera a que despierte en vez de cortarse.
+  timeout: 6000, 
 });
 
 // ANTES de cada pedido: si hay cookie, agrega el token
@@ -60,7 +62,7 @@ const esErrorDeCampo = (valor: unknown): valor is ErrorDeCampo =>
 // Convierte cualquier error de un pedido en { mensaje, errores } para mostrar en pantalla
 export function leerError(error: unknown): { mensaje: string; errores: ErrorDeCampo[] } {
   if (axios.isAxiosError(error)) {
-    // Sin respuesta: Backend apagado, sin internet o pasaron los 5 s
+        // Sin respuesta: Backend apagado, sin internet o pasaron los 60 s
     if (!error.response) {
       return { mensaje: "No pudimos conectarnos con el servidor. Intentá de nuevo en unos minutos.", errores: [] };
     }
