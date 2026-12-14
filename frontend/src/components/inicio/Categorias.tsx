@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import Link from "next/link";
 import type { Categoria } from "@/tipos/categoria";
+import IconoCategoria from "@/components/inicio/IconoCategoria";
 
 export interface CategoriaConConteo extends Categoria {
     cantidadLocales?: number;
@@ -59,11 +60,11 @@ export function Categorias({ categorias, categoriaActivaId }: CategoriasProps) {
                                     href={`/?categoria=${categoria._id}`}
                                     scroll={false}
                                     aria-current={esActiva ? "page" : undefined}
-                                    className={`shrink-0 rounded-2xl border px-4 py-2.5 text-left font-titulo text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracota-oscura ${esActiva
-                                            ? "border-verde-monte bg-verde-monte text-superficie"
+                                    className={`inline-flex shrink-0 items-center gap-2 rounded-2xl border px-4 py-2.5 text-left font-titulo …                                            ? "border-verde-monte bg-verde-monte text-superficie"
                                             : "border-[#E2D7C3] bg-superficie text-carbon hover:border-borde"
                                         }`}
                                 >
+                                    <IconoCategoria icono={categoria.icono} className="size-5 shrink-0" />
                                     <span>{categoria.nombre}</span>
                                     {typeof categoria.cantidadLocales === "number" && (
                                         <span
@@ -100,10 +101,14 @@ export function Categorias({ categorias, categoriaActivaId }: CategoriasProps) {
                                 scroll={false}
                                 aria-current={esActiva ? "page" : undefined}
                                 className={`flex flex-col items-start justify-between rounded-2xl border p-5 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracota-oscura ${esActiva
-                                        ? "border-verde-monte bg-verde-monte text-superficie"
-                                        : "border-[#E2D7C3] bg-superficie text-carbon hover:border-verde-monte"
+                                    ? "border-verde-monte bg-verde-monte text-superficie"
+                                    : "border-[#E2D7C3] bg-superficie text-carbon hover:border-verde-monte"
                                     }`}
                             >
+                                <IconoCategoria
+                                    icono={categoria.icono}
+                                    className={`mb-3 size-9 ${esActiva ? "text-crema" : "text-terracota-oscura"}`}
+                                />
                                 <span className="font-titulo text-lg font-semibold">
                                     {categoria.nombre}
                                 </span>
