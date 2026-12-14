@@ -78,7 +78,7 @@ async function seed(): Promise<void> {
 
             { nombre: "Pizza Calabresa", descripcion: "Con longaniza y muzzarella", precio: 12000, l: 5, c: 3 },
             { nombre: "Pizza Cuatro Quesos", descripcion: "Muzzarella, provolone, azul y parmesano", precio: 12500, l: 5, c: 3 },
-            { nombre: "Lomo con Morrón Asado", descripcion: "Morrón asado", precio: 4500, l: 5, c: 1 },
+            { nombre: "Lomo con Morrón Asado", descripcion: "Morrón asado", precio: 14500, l: 5, c: 1 },
             { nombre: "Milanesa Suiza", descripcion: "Con jamón y queso gratinado", precio: 11800, l: 5, c: 2 },
         ];
         const datosPlatos = datos.map((d) => ({
