@@ -75,7 +75,9 @@ src/
 
 ## Deploy
 
-Publicado en **Vercel**, con Root Directory `frontend` y la variable `API_URL` apuntando al Backend en Render.
+Publicado en **Vercel**: <https://karu-ssar.vercel.app>
+
+Root Directory `frontend` y la variable `API_URL=https://karu-api-83co.onrender.com/api` (el Backend en Render).
 
 ## Equipo
 
