@@ -14,10 +14,15 @@ export const actualizar = async (id: string, datos: ActualizarCategoriaDto) => {
 };
 
 export const eliminar = async (id: string) => {
-    if (await platoDao.existePorCategoria(id)) {
+    const categoria = await categoriaDao.buscarPorId(id);
+    if (!categoria) {
+        throw HttpError.noEncontrado("La categoría no existe");
+    }
+    const tienePlatos = await platoDao.existePorCategoria(id);
+    if (tienePlatos) {
         throw HttpError.conflicto("No se puede eliminar la categoría porque tiene platos cargados");
     }
-    const categoria = await categoriaDao.eliminar(id);
-    if (!categoria) throw HttpError.noEncontrado("La categoria no existe");
-    return categoria;
+
+    return categoriaDao.eliminar(id);
+
 };

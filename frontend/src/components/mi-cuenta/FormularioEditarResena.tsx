@@ -5,13 +5,11 @@ import { editarResena, type EstadoResena } from "@/app/(principal)/mi-cuenta/acc
 import type { MiResena } from "@/tipos/resena";
 import Alerta from "@/components/ui/Alerta";
 import { MensajeError } from "@/components/ui/CampoTexto";
+import { ElegirEstrellas } from "@/components/ui/ElegirEstrellas";
 import { BOTON_CHICO_PRIMARIO, BOTON_CHICO_SECUNDARIO } from "@/components/mi-cuenta/estilos";
 
 const estadoInicial: EstadoResena = { ok: false, mensaje: null, errores: [] };
 const MAXIMO = 200;
-
-// TEMPORAL: selector simple hasta que esté ElegirEstrellas (T06, Gabi). Manda el mismo name="puntuacion".
-const PUNTAJES = [5, 4.5, 4, 3.5, 3, 2.5, 2, 1.5, 1, 0.5];
 
 type FormularioEditarResenaProps = {
   resena: MiResena;
@@ -28,13 +26,12 @@ export default function FormularioEditarResena({ resena, onCancelar, onGuardado 
 
   // Controlado para el contador "128/200" y para no perder el texto si hay error
   const [comentario, setComentario] = useState(resena.comentario);
-  const [puntuacion, setPuntuacion] = useState(String(resena.puntuacion));
 
   const errorDe = (campo: string) => estado.errores.find((error) => error.campo === campo)?.mensaje;
   const errorComentario = errorDe("comentario");
   const errorPuntuacion = errorDe("puntuacion");
 
-  // Con <form action={...}> React 19 vacía el formulario después de enviarlo, y el selector volvía a "5 estrellas".
+  // Con <form action={...}> React 19 vacía el formulario después de enviarlo, y se perdía lo elegido.
   // Enviando a mano (en una transición, para que siga andando isPending) lo escrito queda como está.
   function alEnviar(evento: React.FormEvent<HTMLFormElement>) {
     evento.preventDefault();
@@ -49,29 +46,17 @@ export default function FormularioEditarResena({ resena, onCancelar, onGuardado 
     <form onSubmit={alEnviar} noValidate className="flex flex-col gap-4">
       <input type="hidden" name="id" value={resena._id} />
 
-      <div className="flex flex-col gap-1.5">
-        <label htmlFor={`${idBase}-puntuacion`} className="text-sm font-bold">
-          Puntuación
-        </label>
-        <select
-          id={`${idBase}-puntuacion`}
-          name="puntuacion"
-          value={puntuacion}
-          onChange={(evento) => setPuntuacion(evento.target.value)}
-          aria-invalid={errorPuntuacion ? true : undefined}
-          aria-describedby={errorPuntuacion ? `${idBase}-puntuacion-error` : undefined}
-          className={`h-[52px] w-full max-w-[220px] rounded-[14px] border-[1.5px] bg-superficie px-4 text-base text-carbon focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracota-oscura ${
-            errorPuntuacion ? "border-error" : "border-borde"
-          }`}
-        >
-          {PUNTAJES.map((valor) => (
-            <option key={valor} value={String(valor)}>
-              {valor.toLocaleString("es-AR")} {valor === 1 ? "estrella" : "estrellas"}
-            </option>
-          ))}
-        </select>
+      {/* ElegirEstrellas (T06) manda name="puntuacion" en un campo oculto. No recibe aria-describedby,
+          así que el error se conecta al grupo (fieldset) para que el lector de pantalla lo lea. */}
+      <fieldset
+        aria-invalid={errorPuntuacion ? true : undefined}
+        aria-describedby={errorPuntuacion ? `${idBase}-puntuacion-error` : undefined}
+        className="flex flex-col gap-1.5"
+      >
+        <legend className="mb-1.5 text-sm font-bold">Puntuación</legend>
+        <ElegirEstrellas valorInicial={resena.puntuacion} />
         {errorPuntuacion && <MensajeError id={`${idBase}-puntuacion-error`}>{errorPuntuacion}</MensajeError>}
-      </div>
+      </fieldset>
 
       <div className="flex flex-col gap-1.5">
         <label htmlFor={`${idBase}-comentario`} className="text-sm font-bold">

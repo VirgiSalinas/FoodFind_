@@ -1,26 +1,57 @@
-import { categorias } from "@/datos/categorias";
-import { destacados, locales } from "@/datos/locales";
-import { resenas } from "@/datos/resenas";
 import LocalDestacado from "@/components/inicio/LocalDestacado";
 import ListaResenas, { type Orden } from "@/components/inicio/ListaResenas";
 import TarjetaLocal from "@/components/inicio/TarjetaLocal";
+import { Hero } from "@/components/inicio/Hero";
+import { Categorias } from "@/components/inicio/Categorias";
+import FormularioResena from "@/components/inicio/FormularioResena";
+import type { PlatoDestacado } from "@/tipos/local";
+import type { Resena } from "@/tipos/resena";
+import {
+  pedirCategorias,
+  pedirDestacado,
+  pedirLocales,
+  pedirLocalesConPuntaje,
+  pedirPlatos,
+  pedirResenas,
+} from "./datos-inicio";
 
-// Inicio. Hoy usa los datos de ejemplo de src/datos/; en la T18 se piden a la API:
-//   GET /locales?categoria=<id>, GET /locales/:id, /locales/:id/destacado y /locales/:id/resenas
+// Inicio (T14 + T18): los datos se piden al Backend en el servidor.
+// Si el Backend falla, se ve la página de error de KARU (app/error.tsx).
 export default async function Inicio({ searchParams }: PageProps<"/">) {
   const { categoria: categoriaId, orden } = await searchParams;
-
-  // Categoría elegida en la URL (?categoria=<id>); si no hay, la primera
-  const categoria = categorias.find((c) => c._id === categoriaId) ?? categorias[0];
   const ordenResenas: Orden = orden === "puntuacion" ? "puntuacion" : "recientes";
 
-  // Mejor puntuado primero; los que no tienen reseñas (null) van al final
-  const ordenados = [...locales].sort((a, b) => (b.promedio ?? 0) - (a.promedio ?? 0));
-  const [principal, ...otros] = ordenados;
+  // Lo que no depende de la categoría elegida sale todo a la vez
+  const [categorias, todosLosLocales, platos] = await Promise.all([pedirCategorias(), pedirLocales(), pedirPlatos()]);
+
+  // Categoría elegida en la URL (?categoria=<id>); si no hay o no existe, la primera
+  const categoria = categorias.find((c) => c._id === categoriaId) ?? categorias[0];
+
+  // Base vacía: todavía no hay nada para mostrar
+  if (!categoria) {
+    return (
+      <div className="flex flex-col">
+        <Hero />
+        <p className="mx-5 mb-16 rounded-3xl border border-dashed border-borde p-10 text-center text-carbon-suave lg:mx-20">
+          Todavía no hay locales cargados.
+        </p>
+      </div>
+    );
+  }
+
+  const [principal, ...otros] = await pedirLocalesConPuntaje(categoria._id);
+
+  // Destacado y reseñas solo del local principal
+  let destacado: PlatoDestacado | undefined;
+  let resenas: Resena[] = [];
+  if (principal) {
+    [destacado, resenas] = await Promise.all([pedirDestacado(principal._id, categoria._id), pedirResenas(principal._id)]);
+  }
 
   return (
     <div className="flex flex-col">
-      {/* Hero y categorías (T13, Gabi) */}
+      <Hero/>
+      <Categorias categorias={categorias} categoriaActivaId={categoria._id} />
 
       <div className="grid gap-8 px-5 pb-16 pt-2 lg:grid-cols-[minmax(0,1fr)_420px] lg:items-start lg:px-20">
         <section aria-labelledby="titulo-categoria" className="flex flex-col gap-4 lg:gap-6">
@@ -32,7 +63,7 @@ export default async function Inicio({ searchParams }: PageProps<"/">) {
           </div>
 
           {principal ? (
-            <LocalDestacado local={principal} destacado={destacados[principal._id]}>
+            <LocalDestacado local={principal} destacado={destacado}>
               <ListaResenas resenas={resenas} localId={principal._id} orden={ordenResenas} />
             </LocalDestacado>
           ) : (
@@ -57,7 +88,11 @@ export default async function Inicio({ searchParams }: PageProps<"/">) {
           )}
         </section>
 
-        {/* Dejá tu reseña (T15, Gabi): va acá, como <aside> en la columna de 420 px */}
+        <FormularioResena
+          locales={todosLosLocales}
+          categorias={categorias}
+          platos={platos}
+        />
       </div>
     </div>
   );
