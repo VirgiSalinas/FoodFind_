@@ -117,7 +117,7 @@ export async function crearResena(
         };
     }
 
-    revalidatePath("/");
+    revalidatePath("/", "layout");
 
     return {
         ok: true,

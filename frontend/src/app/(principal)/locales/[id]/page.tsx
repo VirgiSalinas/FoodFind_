@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import EncabezadoLocal from "@/components/local/EncabezadoLocal";
 import ListaPlatos from "@/components/local/ListaPlatos";
 import ResenasDelLocal from "@/components/local/ResenasDelLocal";
-import LugarFormularioResena, { BotonResenarMobile } from "@/components/local/LugarFormularioResena";
 import type { FiltrosResenas } from "@/components/local/formato";
 import { pedirCategorias, pedirDestacado, pedirLocal, pedirPlatos, pedirResenas } from "./datos";
+import { BotonResenarMobile } from "@/components/local/LugarFormularioResena";
+import FormularioResena from "@/components/inicio/FormularioResena";
 
 // El título de la pestaña lleva el nombre del local (pedirLocal usa cache: no se pide dos veces)
 export async function generateMetadata({ params }: PageProps<"/locales/[id]">): Promise<Metadata> {
@@ -54,8 +55,7 @@ export default async function DetalleLocal({ params, searchParams }: PageProps<"
             <ResenasDelLocal localId={id} platos={platos} resenas={resenas} filtros={filtros} />
           </div>
 
-          <LugarFormularioResena nombreLocal={local.nombre} />
-        </div>
+          <FormularioResena locales={[local]} categorias={categorias} platos={platos} localFijo={local} />        </div>
       </div>
 
       <BotonResenarMobile />
