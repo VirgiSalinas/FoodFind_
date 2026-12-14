@@ -58,7 +58,7 @@ async function seed(): Promise<void> {
             { nombre: "Milanesa Napolitana", descripcion: "Con jamón, salsa y mozzarella", precio: 12000, l: 0, c: 2 },
             { nombre: "Pizza Muzzarela", descripcion: "Salsa de tomate, muzzarella y aceitunas", precio: 10500, l: 0, c: 3 },
 
-            { nombre: "Lomo Completo", descripcion: "Bien fría", precio: 2500, l: 1, c: 1 },
+            { nombre: "Lomo Completo", descripcion: "Con jamón, queso, huevo, lechuga y tomate", precio: 13000, l: 1, c: 1 },
             { nombre: "Hamburguesa Doble", descripcion: "Doble carne, cheddar y panceta", precio: 10000, l: 1, c: 0 },
             { nombre: "Milanesa a Caballo", descripcion: "Con dos huevos fritos y papas", precio: 11500, l: 1, c: 2 },
 
@@ -70,7 +70,7 @@ async function seed(): Promise<void> {
             { nombre: "Hamburguesa Clásica", descripcion: "Carne, queso y pan de papa", precio: 8500, l: 3, c: 0 },
             { nombre: "Hamburguesa BBQ", descripcion: "Carne, cheddar, panceta y salsa BBQ", precio: 10500, l: 3, c: 0 },
             { nombre: "Milanesa Completa", descripcion: "Con jamón, queso, huevo y papas", precio: 12500, l: 3, c: 2 },
-            { nombre: "Lomo Blue", descripcion: "Queso azul y rucula", precio: 14000, l: 3, c: 1 },
+            { nombre: "Lomo Blue", descripcion: "Queso azul y rúcula", precio: 14000, l: 3, c: 1 },
 
             { nombre: "Pizza Napolitana", descripcion: "Muzzarella, tomate fresco y ajo", precio: 11500, l: 4, c: 3 },
             { nombre: "Hamburguesa Vegetariana", descripcion: "Medallón de lentejas y vegetales", precio: 9000, l: 4, c: 0 },
@@ -78,7 +78,7 @@ async function seed(): Promise<void> {
 
             { nombre: "Pizza Calabresa", descripcion: "Con longaniza y muzzarella", precio: 12000, l: 5, c: 3 },
             { nombre: "Pizza Cuatro Quesos", descripcion: "Muzzarella, provolone, azul y parmesano", precio: 12500, l: 5, c: 3 },
-            { nombre: "Lomo con Morrón Asado", descripcion: "Morrón azado", precio: 4500, l: 5, c: 1 },
+            { nombre: "Lomo con Morrón Asado", descripcion: "Morrón asado", precio: 4500, l: 5, c: 1 },
             { nombre: "Milanesa Suiza", descripcion: "Con jamón y queso gratinado", precio: 11800, l: 5, c: 2 },
         ];
         const datosPlatos = datos.map((d) => ({
