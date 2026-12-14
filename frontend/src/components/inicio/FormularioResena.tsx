@@ -41,15 +41,28 @@ export default function FormularioResena({
 }: FormularioResenaProps) {
     const usuario = useSesionStore((estado) => estado.usuario);
 
-    const [estado, accion, isPending] = useActionState(
-        crearResena,
-        ESTADO_INICIAL
-    );
-
-    const [platoId, setPlatoId] = useState("");
+        const [platoId, setPlatoId] = useState("");
     const [localId, setLocalId] = useState(localFijo?._id ?? "");
     const [categoriaId, setCategoriaId] = useState("");
     const [comentario, setComentario] = useState("");
+    // Cambia después de cada reseña publicada: con key={vuelta}, ElegirEstrellas arranca de cero
+    const [vuelta, setVuelta] = useState(0);
+
+    // Si la reseña se publicó, el formulario se vacía (en el detalle, el local queda elegido)
+    const [estado, accion, isPending] = useActionState(
+        async (anterior: EstadoCrearResena, datos: FormData) => {
+            const resultado = await crearResena(anterior, datos);
+            if (resultado.ok) {
+                setLocalId(localFijo?._id ?? "");
+                setCategoriaId("");
+                setPlatoId("");
+                setComentario("");
+                setVuelta((v) => v + 1);
+            }
+            return resultado;
+        },
+        ESTADO_INICIAL
+    );
 
     useEffect(() => {
         // "Reseñar" de cada plato (Detalle del local) lleva a #resenar-<id del plato>:
@@ -294,7 +307,7 @@ export default function FormularioResena({
                 <fieldset className="flex flex-col gap-2">
                     <legend className="text-sm font-bold">Tu puntuación</legend>
 
-                    <ElegirEstrellas />
+                    <ElegirEstrellas key={vuelta} />
 
                     <p className="text-xs leading-relaxed opacity-85">
                         Tocá la mitad de una estrella para medio punto.
