@@ -7,6 +7,13 @@ export function precio(valor: number): string {
   return pesos.format(valor);
 }
 
+// 3.78 → "3,8" y 5 → "5,0" (coma decimal y siempre un decimal, como en Mi cuenta)
+const decimal = new Intl.NumberFormat("es-AR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+
+export function puntaje(valor: number): string {
+  return decimal.format(valor);
+}
+
 // Filtros de la URL del Detalle: ?plato=<id>&orden=puntuacion&pagina=2
 export type OrdenResenas = "recientes" | "puntuacion";
 

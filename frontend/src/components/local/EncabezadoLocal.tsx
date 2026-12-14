@@ -4,6 +4,7 @@ import type { Categoria } from "@/tipos/categoria";
 import type { LocalConPuntaje } from "@/tipos/local";
 import IconoEstrella from "@/components/ui/IconoEstrella";
 import { textoResenas } from "@/lib/formato";
+import { puntaje } from "@/components/local/formato";
 
 type EncabezadoLocalProps = {
   local: LocalConPuntaje;
@@ -92,7 +93,7 @@ export default function EncabezadoLocal({ local, categoria }: EncabezadoLocalPro
             <p className="flex items-baseline gap-2 lg:flex-col lg:gap-0">
               <span className="font-titulo text-xl font-bold lg:text-[34px] lg:leading-none">
                 <span className="sr-only">Puntaje: </span>
-                {local.promedio.toFixed(1)}
+                {puntaje(local.promedio)}
               </span>
               <span className="text-sm opacity-85 lg:text-[15px]">Promedio de {textoResenas(local.totalResenas)}</span>
             </p>
