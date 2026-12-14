@@ -36,20 +36,20 @@ async function seed(): Promise<void> {
         console.log(`Base: ${mongoose.connection.name} (${mongoose.connection.host})`);
         await Categoria.deleteMany({});
         const categorias = await Categoria.insertMany([
-            { nombre: "Hamburguesas", icono: "imagen.png" },
-            { nombre: "Bebidas", icono: "imagen2.png" },
-            { nombre: "Milanesas", icono: "imagen3.png" },
-            { nombre: "Pizzas", icono: "imagen4.png" },
+            { nombre: "Hamburguesas", icono: "hamburguesa" },
+            { nombre: "Lomos", icono: "lomo" },
+            { nombre: "Milanesas", icono: "milanesa" },
+            { nombre: "Pizzas", icono: "pizza" },
         ]);
         console.log(`${categorias.length} categorías cargadas`);
         await Local.deleteMany({});
         const locales = await Local.insertMany([
-            { nombre: "El Rincón del Parque", direccion: "Av. Costanera 120, Corrientes", portada: "/locales/rincon-parque.jpg" },
-            { nombre: "La Cancha Brava", direccion: "Calle Junín 450, Corrientes", portada: "/locales/cancha-brava.jpg" },
-            { nombre: "Sabores del Paraná", direccion: "San Lorenzo 810, Corrientes", portada: "/locales/sabores-parana.jpg" },
-            { nombre: "Punto y Aparte Grill", direccion: "Belgrano 1045, Corrientes", portada: "/locales/punto-aparte.jpg" },
-            { nombre: "El Buen Tenedor", direccion: "9 de Julio 620, Corrientes", portada: "/locales/buen-tenedor.jpg" },
-            { nombre: "La Esquina Dorada", direccion: "Catamarca 390, Corrientes", portada: "/locales/esquina-dorada.jpg" },
+            { nombre: "El Rincón del Parque", direccion: "Av. Costanera 120, Corrientes", portada: "/locales/rincon-parque.webp" },
+            { nombre: "La Cancha Brava", direccion: "Calle Junín 450, Corrientes", portada: "/locales/cancha-brava.webp" },
+            { nombre: "Sabores del Paraná", direccion: "San Lorenzo 810, Corrientes", portada: "/locales/sabores-parana.webp" },
+            { nombre: "Punto y Aparte Grill", direccion: "Belgrano 1045, Corrientes", portada: "/locales/punto-aparte.webp" },
+            { nombre: "El Buen Tenedor", direccion: "9 de Julio 620, Corrientes", portada: "/locales/buen-tenedor.webp" },
+            { nombre: "La Esquina Dorada", direccion: "Catamarca 390, Corrientes", portada: "/locales/esquina-dorada.webp" },
         ]);
         console.log(`${locales.length} locales cargados`);
         await Plato.deleteMany({});
@@ -58,27 +58,27 @@ async function seed(): Promise<void> {
             { nombre: "Milanesa Napolitana", descripcion: "Con jamón, salsa y mozzarella", precio: 12000, l: 0, c: 2 },
             { nombre: "Pizza Muzzarela", descripcion: "Salsa de tomate, muzzarella y aceitunas", precio: 10500, l: 0, c: 3 },
 
-            { nombre: "Gaseosa 500 ml", descripcion: "Bien fría", precio: 2500, l: 1, c: 1 },
+            { nombre: "Lomo Completo", descripcion: "Con jamón, queso, huevo, lechuga y tomate", precio: 13000, l: 1, c: 1 },
             { nombre: "Hamburguesa Doble", descripcion: "Doble carne, cheddar y panceta", precio: 10000, l: 1, c: 0 },
             { nombre: "Milanesa a Caballo", descripcion: "Con dos huevos fritos y papas", precio: 11500, l: 1, c: 2 },
 
 
             { nombre: "Pizza Fugazzeta", descripcion: "Cebolla y muzzarella, rellena", precio: 11000, l: 2, c: 3 },
             { nombre: "Milanesa de Pollo", descripcion: "Con guarnición de papas", precio: 10500, l: 2, c: 2 },
-            { nombre: "Jugo de Naranja", descripcion: "Exprimido, 400 ml", precio: 3000, l: 2, c: 1 },
+            { nombre: "Lomo BBQ", descripcion: "Con salsa barbacoa y cebolla caramelizada", precio: 11000, l: 2, c: 1 },
 
             { nombre: "Hamburguesa Clásica", descripcion: "Carne, queso y pan de papa", precio: 8500, l: 3, c: 0 },
             { nombre: "Hamburguesa BBQ", descripcion: "Carne, cheddar, panceta y salsa BBQ", precio: 10500, l: 3, c: 0 },
             { nombre: "Milanesa Completa", descripcion: "Con jamón, queso, huevo y papas", precio: 12500, l: 3, c: 2 },
-            { nombre: "Cerveza Artesanal", descripcion: "Rubia, 500 ml", precio: 4000, l: 3, c: 1 },
+            { nombre: "Lomo Blue", descripcion: "Queso azul y rúcula", precio: 14000, l: 3, c: 1 },
 
             { nombre: "Pizza Napolitana", descripcion: "Muzzarella, tomate fresco y ajo", precio: 11500, l: 4, c: 3 },
             { nombre: "Hamburguesa Vegetariana", descripcion: "Medallón de lentejas y vegetales", precio: 9000, l: 4, c: 0 },
-            { nombre: "Limonada", descripcion: "Con menta y jengibre", precio: 2800, l: 4, c: 1 },
+            { nombre: "Lomo Americano", descripcion: "Con cheddar y panceta", precio: 12800, l: 4, c: 1 },
 
             { nombre: "Pizza Calabresa", descripcion: "Con longaniza y muzzarella", precio: 12000, l: 5, c: 3 },
             { nombre: "Pizza Cuatro Quesos", descripcion: "Muzzarella, provolone, azul y parmesano", precio: 12500, l: 5, c: 3 },
-            { nombre: "Gaseosa 1,5 L", descripcion: "Para compartir", precio: 4500, l: 5, c: 1 },
+            { nombre: "Lomo con Morrón Asado", descripcion: "Morrón asado", precio: 14500, l: 5, c: 1 },
             { nombre: "Milanesa Suiza", descripcion: "Con jamón y queso gratinado", precio: 11800, l: 5, c: 2 },
         ];
         const datosPlatos = datos.map((d) => ({
@@ -93,7 +93,7 @@ async function seed(): Promise<void> {
 
         await Usuario.deleteMany({});
 
-                // Usuarios de ejemplo: contraseña conocida, para mostrar reseñas en la exposición
+        // Usuarios de ejemplo: contraseña conocida, para mostrar reseñas en la exposición
         const passwordHash = await bcrypt.hash("Clave1234", 10);
         // Admin: contraseña del .env, nunca escrita en el código
         const passwordAdminHash = await bcrypt.hash(passwordAdmin, 10);
