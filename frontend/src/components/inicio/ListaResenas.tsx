@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Resena } from "@/tipos/resena";
 import IconoEstrella from "@/components/ui/IconoEstrella";
 import SelectorOrden from "@/components/inicio/SelectorOrden";
-import { haceCuanto, iniciales } from "@/lib/formato";
+import { haceCuanto, iniciales, puntaje } from "@/lib/formato";
 
 export type Orden = "recientes" | "puntuacion";
 
@@ -50,7 +50,7 @@ export default function ListaResenas({ resenas, localId, orden }: ListaResenasPr
                   <span className="flex items-center gap-1 text-sm font-bold text-verde-monte">
                     <IconoEstrella className="size-[15px]" />
                     <span className="sr-only">Puntuación: </span>
-                    {resena.puntuacion.toFixed(1)}
+                    {puntaje(resena.puntuacion)}
                   </span>
                   <span className="rounded-full bg-crema px-2.5 py-0.5 text-[13px] text-verde-monte">{resena.plato.nombre}</span>
                   <time dateTime={resena.createdAt} className="ml-auto text-[13px] text-carbon-suave">

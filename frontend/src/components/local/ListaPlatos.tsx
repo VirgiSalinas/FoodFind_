@@ -1,8 +1,8 @@
 import type { Puntaje } from "@/tipos/local";
 import type { Plato } from "@/tipos/plato";
 import IconoEstrella from "@/components/ui/IconoEstrella";
-import { textoResenas } from "@/lib/formato";
-import { precio, puntaje } from "@/components/local/formato";
+import { precio } from "@/components/local/formato";
+import { puntaje, textoResenas } from "@/lib/formato";
 
 type PlatoConPuntaje = Plato & Puntaje;
 

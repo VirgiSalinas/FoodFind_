@@ -3,8 +3,7 @@ import Link from "next/link";
 import type { Categoria } from "@/tipos/categoria";
 import type { LocalConPuntaje } from "@/tipos/local";
 import IconoEstrella from "@/components/ui/IconoEstrella";
-import { textoResenas } from "@/lib/formato";
-import { puntaje } from "@/components/local/formato";
+import { puntaje, textoResenas } from "@/lib/formato";
 
 type EncabezadoLocalProps = {
   local: LocalConPuntaje;
