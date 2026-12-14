@@ -1,4 +1,5 @@
-import { unstable_rethrow } from "next/navigation";
+import axios from "axios";
+import { redirect, unstable_rethrow } from "next/navigation";
 import { api } from "@/lib/api";
 import type { Usuario } from "@/store/useSesionStore";
 import type { MiResena } from "@/tipos/resena";
@@ -31,6 +32,11 @@ export default async function MiCuenta() {
     resenas = mias.data;
   } catch (error) {
     unstable_rethrow(error);
+    // 404: el usuario de la sesión ya no existe (por ejemplo, se recargó el seed).
+    // Se trata como sesión vencida: proxy.ts borra la cookie al llegar a /login.
+    if (axios.isAxiosError(error) && error.response?.status === 404) {
+      redirect("/login?sesion=vencida");
+    }
     return (
       <div className="mx-auto w-full max-w-[960px] px-5 py-10 lg:px-10">
         <Alerta>No pudimos cargar tu cuenta. Probá de nuevo en un rato.</Alerta>

@@ -77,11 +77,11 @@ export default async function Inicio({ searchParams }: PageProps<"/">) {
           )}
 
           {otros.length > 0 && (
-            <section aria-labelledby="titulo-mas-locales" className="hidden flex-col gap-3 lg:flex">
+            <section aria-labelledby="titulo-mas-locales" className="flex flex-col gap-3">
               <h3 id="titulo-mas-locales" className="font-titulo text-xl font-semibold">
                 Más locales de {categoria.nombre.toLowerCase()}
               </h3>
-              <ul className="grid grid-cols-2 gap-4">
+              <ul className="grid gap-3 sm:grid-cols-2 lg:gap-4">
                 {otros.map((local) => (
                   <li key={local._id}>
                     <TarjetaLocal local={local} />
