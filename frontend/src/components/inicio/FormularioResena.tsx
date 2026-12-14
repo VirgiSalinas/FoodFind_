@@ -41,7 +41,7 @@ export default function FormularioResena({
 }: FormularioResenaProps) {
     const usuario = useSesionStore((estado) => estado.usuario);
 
-        const [platoId, setPlatoId] = useState("");
+    const [platoId, setPlatoId] = useState("");
     const [localId, setLocalId] = useState(localFijo?._id ?? "");
     const [categoriaId, setCategoriaId] = useState("");
     const [comentario, setComentario] = useState("");
@@ -304,7 +304,11 @@ export default function FormularioResena({
                 </div>
 
                 {/* Puntuación */}
-                <fieldset className="flex flex-col gap-2">
+                <fieldset
+                    aria-invalid={errorDe("puntuacion") ? true : undefined}
+                    aria-describedby={errorDe("puntuacion") ? "resena-puntuacion-error" : undefined}
+                    className="flex flex-col gap-2"
+                >
                     <legend className="text-sm font-bold">Tu puntuación</legend>
 
                     <ElegirEstrellas key={vuelta} />
@@ -314,7 +318,7 @@ export default function FormularioResena({
                     </p>
 
                     {errorDe("puntuacion") && (
-                        <p className="text-sm text-error-fondo">
+                        <p id="resena-puntuacion-error" className="text-sm text-error-fondo">
                             {errorDe("puntuacion")}
                         </p>
                     )}
