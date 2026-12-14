@@ -4,6 +4,9 @@ import { resenas } from "@/datos/resenas";
 import LocalDestacado from "@/components/inicio/LocalDestacado";
 import ListaResenas, { type Orden } from "@/components/inicio/ListaResenas";
 import TarjetaLocal from "@/components/inicio/TarjetaLocal";
+import { Hero } from "@/components/inicio/Hero";
+import { Categorias } from "@/components/inicio/Categorias";
+
 
 // Inicio. Hoy usa los datos de ejemplo de src/datos/; en la T18 se piden a la API:
 //   GET /locales?categoria=<id>, GET /locales/:id, /locales/:id/destacado y /locales/:id/resenas
@@ -20,7 +23,8 @@ export default async function Inicio({ searchParams }: PageProps<"/">) {
 
   return (
     <div className="flex flex-col">
-      {/* Hero y categorías (T13, Gabi) */}
+      <Hero/>
+      <Categorias categorias={categorias} categoriaActivaId={categoria._id} />
 
       <div className="grid gap-8 px-5 pb-16 pt-2 lg:grid-cols-[minmax(0,1fr)_420px] lg:items-start lg:px-20">
         <section aria-labelledby="titulo-categoria" className="flex flex-col gap-4 lg:gap-6">
