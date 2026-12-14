@@ -8,7 +8,7 @@ import FormularioEditarResena from "@/components/mi-cuenta/FormularioEditarResen
 import ConfirmarBorrado from "@/components/mi-cuenta/ConfirmarBorrado";
 import { BOTON_CHICO, BOTON_CHICO_SECUNDARIO } from "@/components/mi-cuenta/estilos";
 import { IconoLapiz, IconoTacho } from "@/components/mi-cuenta/Iconos";
-import { haceCuanto } from "@/lib/formato";
+import { haceCuanto, puntaje } from "@/lib/formato";
 
 type TarjetaMiResenaProps = {
   resena: MiResena;
@@ -70,7 +70,7 @@ export default function TarjetaMiResena({ resena, onResultado }: TarjetaMiResena
           <IconoEstrella className="size-[18px]" />
           <span className="sr-only">Puntuación: </span>
           {/* Con coma decimal (4,5), igual que el selector de puntuación al editar */}
-          {resena.puntuacion.toLocaleString("es-AR", { minimumFractionDigits: 1 })}
+          {puntaje(resena.puntuacion)}
         </p>
       )}
 

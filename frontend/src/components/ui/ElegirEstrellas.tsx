@@ -1,13 +1,10 @@
 "use client";
 
 import { useId, useState } from "react";
+import { puntaje } from "@/lib/formato";
 
 interface ElegirEstrellasProps {
     valorInicial?: number;
-}
-
-function formatearDecimal(valor: number): string {
-    return Number.isInteger(valor) ? String(valor) : valor.toFixed(1).replace(".", ",");
 }
 
 // La misma estrella de IconoEstrella, pero sin color fijo: lo toma de la clase
@@ -48,7 +45,7 @@ export function ElegirEstrellas({ valorInicial = 0 }: ElegirEstrellasProps) {
     }
 
     const sinElegir = puntuacion === 0;
-    const textoVisible = sinElegir ? "Sin puntuar" : `${formatearDecimal(puntuacion)} / 5`;
+    const textoVisible = sinElegir ? "Sin puntuar" : `${puntaje(puntuacion)} / 5`;
 
     return (
         <div className="flex flex-col gap-2">
@@ -98,7 +95,7 @@ export function ElegirEstrellas({ valorInicial = 0 }: ElegirEstrellasProps) {
                     max={5}
                     step={0.5}
                     value={puntuacion < 0.5 ? 0.5 : puntuacion}
-                    aria-valuetext={sinElegir ? "Sin puntuar" : `${formatearDecimal(puntuacion)} de 5 estrellas`}
+                    aria-valuetext={sinElegir ? "Sin puntuar" : `${puntaje(puntuacion)} de 5 estrellas`}
                     onChange={(e) => actualizarValor(Number(e.target.value))}
                     className="h-11 cursor-pointer accent-maiz"
                 />

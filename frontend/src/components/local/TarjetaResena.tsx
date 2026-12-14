@@ -1,7 +1,6 @@
 import type { Resena } from "@/tipos/resena";
 import IconoEstrella from "@/components/ui/IconoEstrella";
-import { haceCuanto, iniciales } from "@/lib/formato";
-import { puntaje } from "@/components/local/formato";
+import { haceCuanto, iniciales, puntaje } from "@/lib/formato";
 
 // Colores de los avatares, como en Inicio (se van turnando)
 const TONOS = ["bg-verde-monte", "bg-terracota-oscura", "bg-carbon-suave"] as const;
