@@ -2,15 +2,38 @@ import mongoose from "mongoose";
 import { conectarDB } from "../src/config/db.js";
 import { Categoria } from "../src/api/components/categoria/model.js";
 import { Local } from "../src/api/components/local/model.js";
-import { Plato } from "../src/api/components/plato/model.js"
-import { Usuario } from "../src/api/components/usuario/model.js"
-import { Resena } from "../src/api/components/resena/model.js"
+import { Plato } from "../src/api/components/plato/model.js";
+import { Usuario } from "../src/api/components/usuario/model.js";
+import { Resena } from "../src/api/components/resena/model.js";
 import bcrypt from "bcrypt";
 
+// El seed BORRA todas las categorías, locales, platos, usuarios y reseñas antes de cargar los de ejemplo.
+// Por eso pide confirmación explícita, no corre con NODE_ENV=production
+// y la contraseña del admin sale del .env (el repo es público).
+function verificarPermiso(): string {
+    if (process.env.NODE_ENV === "production") {
+        console.error("El seed no se corre con NODE_ENV=production.");
+        process.exit(1);
+    }
+    if (process.env.SEED_CONFIRMAR !== "si") {
+        console.error("El seed borra todos los datos de la base. Para correrlo, poné SEED_CONFIRMAR=si en el .env.");
+        process.exit(1);
+    }
+    const passwordAdmin = process.env.SEED_ADMIN_PASSWORD;
+    if (!passwordAdmin || passwordAdmin.length < 8 || passwordAdmin.length > 72) {
+        console.error("Falta SEED_ADMIN_PASSWORD en el .env (entre 8 y 72 caracteres).");
+        process.exit(1);
+    }
+    return passwordAdmin;
+}
+
 async function seed(): Promise<void> {
+    // Antes de conectarse: si falta la confirmación o la contraseña, corta sin tocar la base
+    const passwordAdmin = verificarPermiso();
+
     try {
         await conectarDB();
-        console.log("Conexion Lista");
+        console.log(`Base: ${mongoose.connection.name} (${mongoose.connection.host})`);
         await Categoria.deleteMany({});
         const categorias = await Categoria.insertMany([
             { nombre: "Hamburguesas", icono: "imagen.png" },
@@ -69,13 +92,17 @@ async function seed(): Promise<void> {
         console.log(`${datosPlatos.length} platos cargados`);
 
         await Usuario.deleteMany({});
+
+                // Usuarios de ejemplo: contraseña conocida, para mostrar reseñas en la exposición
         const passwordHash = await bcrypt.hash("Clave1234", 10);
+        // Admin: contraseña del .env, nunca escrita en el código
+        const passwordAdminHash = await bcrypt.hash(passwordAdmin, 10);
 
         const usuarios = await Usuario.insertMany([
             {
                 nombre: "Admin",
                 email: "admin@correo.com",
-                password: passwordHash,
+                password: passwordAdminHash,
                 rol: "admin",
             },
             {
