@@ -1,46 +1,51 @@
-"use client";
-import { useState } from "react";
-
-interface ElegirEstrellasProps {
-  valorInicial?: number;
+interface EstrellasProps {
+  puntuacion: number;
 }
 
-export function ElegirEstrellas({ valorInicial = 0 }: ElegirEstrellasProps) {
-  const [puntuacion, setPuntuacion] = useState<number>(valorInicial);
+function formatearPuntuacion(valor: number): string {
+  const acotado = Math.min(5, Math.max(0, valor));
+  const redondeado = Math.round(acotado * 2) / 2;
+  return Number.isInteger(redondeado)
+    ? String(redondeado)
+    : redondeado.toFixed(1).replace(".", ",");
+}
 
-  function subirMedio() {
-    setPuntuacion((actual) => Math.min(5, Math.max(0, actual + 0.5)));
-  }
-
-  function bajarMedio() {
-    setPuntuacion((actual) => Math.max(0, Math.min(5, actual - 0.5)));
-  }
+export function Estrellas({ puntuacion }: EstrellasProps) {
+  const acotado = Math.min(5, Math.max(0, puntuacion));
+  const redondeado = Math.round(acotado * 2) / 2;
+  const texto = formatearPuntuacion(redondeado);
 
   return (
-    <div className="inline-flex items-center gap-2">
-      <button
-        type="button"
-        onClick={bajarMedio}
-        aria-label="Restar media estrella"
-        className="rounded-full border border-borde bg-superficie px-3 py-1 font-titulo text-sm text-carbon hover:bg-crema-oscura focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracota-oscura"
-      >
-        -0.5 estrella
-      </button>
+    <span
+      aria-label={`Puntuación: ${texto} de 5`}
+      className="inline-flex items-center gap-1.5"
+    >
+      <span className="inline-flex items-center gap-0.5" aria-hidden="true">
+        {[1, 2, 3, 4, 5].map((estrella) => {
+          const llena = redondeado >= estrella;
+          const media = !llena && redondeado >= estrella - 0.5;
 
-      <span className="min-w-12 text-center font-titulo text-sm font-semibold text-carbon">
-        {puntuacion}
+          return (
+            <span
+              key={estrella}
+              className="relative inline-flex h-5 w-5 items-center justify-center text-lg leading-none"
+            >
+              <span className="text-borde">★</span>
+              {(llena || media) && (
+                <span
+                  style={{ width: llena ? "100%" : "50%" }}
+                  className="pointer-events-none absolute inset-y-0 left-0 overflow-hidden text-terracota-oscura"
+                >
+                  ★
+                </span>
+              )}
+            </span>
+          );
+        })}
       </span>
-
-      <button
-        type="button"
-        onClick={subirMedio}
-        aria-label="Sumar media estrella"
-        className="rounded-full border border-borde bg-superficie px-3 py-1 font-titulo text-sm text-carbon hover:bg-crema-oscura focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracota-oscura"
-      >
-        +0.5 estrella
-      </button>
-
-      <input type="hidden" name="puntuacion" value={puntuacion} />
-    </div>
+      <span className="font-titulo text-sm font-semibold text-carbon">
+        {texto}
+      </span>
+    </span>
   );
 }
