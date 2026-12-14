@@ -5,6 +5,10 @@ import { useState, useActionState } from "react";
 import Link from "next/link";
 
 import { crearResena } from "@/app/(principal)/acciones-resena";
+import {
+    obtenerCategoriasDeLocal,
+    obtenerPlatosDeLocal,
+} from "@/app/(principal)/acciones-inicio";
 import type { EstadoCrearResena } from "@/app/(principal)/acciones-resena";
 
 import type { Categoria } from "@/tipos/categoria";
@@ -38,44 +42,74 @@ export default function FormularioResena({
     platos,
 }: FormularioResenaProps) {
     const usuario = useSesionStore((estado) => estado.usuario);
+    const [localId, setLocalId] = useState("");
+    const [categoriaId, setCategoriaId] = useState("");
+    const [platoId, setPlatoId] = useState("");
+    const [comentario, setComentario] = useState("");
 
+    const [categoriasDisponibles, setCategoriasDisponibles] = useState<Categoria[]>([]);
+    const [platosDisponibles, setPlatosDisponibles] = useState<Plato[]>([]);
+    const [cargandoCategorias, setCargandoCategorias] = useState(false);
+    const [cargandoPlatos, setCargandoPlatos] = useState(false);
+    const [errorOpciones, setErrorOpciones] = useState<string | null>(null);
     const [estado, accion, isPending] = useActionState(
         crearResena,
         ESTADO_INICIAL
     );
 
-    const [platoId, setPlatoId] = useState("");
-    const [localId, setLocalId] = useState("");
-    const [categoriaId, setCategoriaId] = useState("");
-    const [comentario, setComentario] = useState("");
-
     function errorDe(campo: string) {
         return estado.errores.find((error) => error.campo === campo)?.mensaje;
     }
 
-    // Las categorías disponibles dependen del local seleccionado.
-    const categoriasDelLocal = categorias.filter((categoria) =>
-        platos.some(
-            (plato) =>
-                plato.local === localId && plato.categoria === categoria._id
-        )
-    );
-
-    // Los platos dependen del local y de la categoría seleccionados.
-    const platosDisponibles = platos.filter(
-        (plato) =>
-            plato.local === localId && plato.categoria === categoriaId
-    );
-
-    function cambiarLocal(nuevoLocal: string) {
-        setLocalId(nuevoLocal);
+    async function cambiarLocal(nuevoLocalId: string) {
+        setLocalId(nuevoLocalId);
         setCategoriaId("");
         setPlatoId("");
+        setCategoriasDisponibles([]);
+        setPlatosDisponibles([]);
+        setErrorOpciones(null);
+
+        if (!nuevoLocalId) return;
+
+        setCargandoCategorias(true);
+
+        try {
+            const resultado = await obtenerCategoriasDeLocal(nuevoLocalId);
+
+            if (resultado.ok) {
+                setCategoriasDisponibles(resultado.datos);
+            } else {
+                setErrorOpciones(resultado.mensaje);
+            }
+        } finally {
+            setCargandoCategorias(false);
+        }
     }
 
-    function cambiarCategoria(nuevaCategoria: string) {
-        setCategoriaId(nuevaCategoria);
+    async function cambiarCategoria(nuevaCategoriaId: string) {
+        setCategoriaId(nuevaCategoriaId);
         setPlatoId("");
+        setPlatosDisponibles([]);
+        setErrorOpciones(null);
+
+        if (!localId || !nuevaCategoriaId) return;
+
+        setCargandoPlatos(true);
+
+        try {
+            const resultado = await obtenerPlatosDeLocal(
+                localId,
+                nuevaCategoriaId
+            );
+
+            if (resultado.ok) {
+                setPlatosDisponibles(resultado.datos);
+            } else {
+                setErrorOpciones(resultado.mensaje);
+            }
+        } finally {
+            setCargandoPlatos(false);
+        }
     }
 
     // Sin sesión no se permite publicar.
@@ -153,6 +187,7 @@ export default function FormularioResena({
                         name="local"
                         value={localId}
                         onChange={(e) => cambiarLocal(e.target.value)}
+                        disabled={cargandoCategorias}
                         aria-invalid={Boolean(errorDe("local"))}
                         aria-describedby={errorDe("local") ? "resena-local-error" : undefined}
                         className="h-[50px] w-full min-w-0 rounded-[14px] border border-borde bg-superficie px-3 text-sm text-carbon outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracota-oscura"
@@ -184,7 +219,7 @@ export default function FormularioResena({
                         name="categoria"
                         value={categoriaId}
                         onChange={(e) => cambiarCategoria(e.target.value)}
-                        disabled={!localId || categoriasDelLocal.length === 0}
+                        disabled={!localId || cargandoCategorias || categoriasDisponibles.length === 0}
                         aria-invalid={Boolean(errorDe("categoria"))}
                         aria-describedby={
                             errorDe("categoria") ? "resena-categoria-error" : undefined
@@ -194,12 +229,14 @@ export default function FormularioResena({
                         <option value="">
                             {!localId
                                 ? "Primero seleccioná un local"
-                                : categoriasDelLocal.length === 0
-                                    ? "No hay categorías disponibles"
-                                    : "Seleccioná un tipo de comida"}
+                                : cargandoCategorias
+                                    ? "Cargando categorías..."
+                                    : categoriasDisponibles.length === 0
+                                        ? "No hay categorías disponibles"
+                                        : "Seleccioná un tipo de comida"}
                         </option>
 
-                        {categoriasDelLocal.map((categoria) => (
+                        {categoriasDisponibles.map((categoria) => (
                             <option key={categoria._id} value={categoria._id}>
                                 {categoria.nombre}
                             </option>
@@ -227,17 +264,19 @@ export default function FormularioResena({
                         name="plato"
                         value={platoId}
                         onChange={(e) => setPlatoId(e.target.value)}
-                        disabled={!categoriaId || platosDisponibles.length === 0}
+                        disabled={!categoriaId || cargandoPlatos || platosDisponibles.length === 0}
                         aria-invalid={Boolean(errorDe("plato"))}
-                        aria-describedby={
-                            errorDe("plato") ? "resena-plato-error" : undefined
-                        }
+                        aria-describedby={errorDe("plato") ? "resena-plato-error" : undefined}
                         className="h-[50px] w-full min-w-0 rounded-[14px] border border-borde bg-superficie px-3 text-sm text-carbon outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracota-oscura disabled:cursor-not-allowed disabled:opacity-60"
                     >
                         <option value="">
                             {!categoriaId
-                                ? "Primero seleccioná un tipo de comida"
-                                : "Seleccioná un plato"}
+                                ? "Primero seleccioná una categoría"
+                                : cargandoPlatos
+                                    ? "Cargando platos..."
+                                    : platosDisponibles.length === 0
+                                        ? "No hay platos disponibles"
+                                        : "Seleccioná un plato"}
                         </option>
 
                         {platosDisponibles.map((plato) => (
