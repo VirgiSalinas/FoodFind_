@@ -24,4 +24,5 @@ export const eliminar = async (id: string) => {
     }
 
     return categoriaDao.eliminar(id);
+
 };
