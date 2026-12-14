@@ -65,20 +65,20 @@ async function seed(): Promise<void> {
 
             { nombre: "Pizza Fugazzeta", descripcion: "Cebolla y muzzarella, rellena", precio: 11000, l: 2, c: 3 },
             { nombre: "Milanesa de Pollo", descripcion: "Con guarnición de papas", precio: 10500, l: 2, c: 2 },
-            { nombre: "Lomo BBQ", descripcion: "Exprimido, 400 ml", precio: 3000, l: 2, c: 1 },
+            { nombre: "Lomo BBQ", descripcion: "Con salsa barbacoa y cebolla caramelizada", precio: 11000, l: 2, c: 1 },
 
             { nombre: "Hamburguesa Clásica", descripcion: "Carne, queso y pan de papa", precio: 8500, l: 3, c: 0 },
             { nombre: "Hamburguesa BBQ", descripcion: "Carne, cheddar, panceta y salsa BBQ", precio: 10500, l: 3, c: 0 },
             { nombre: "Milanesa Completa", descripcion: "Con jamón, queso, huevo y papas", precio: 12500, l: 3, c: 2 },
-            { nombre: "Lomo Blue", descripcion: "Rubia, 500 ml", precio: 4000, l: 3, c: 1 },
+            { nombre: "Lomo Blue", descripcion: "Queso azul y rucula", precio: 14000, l: 3, c: 1 },
 
             { nombre: "Pizza Napolitana", descripcion: "Muzzarella, tomate fresco y ajo", precio: 11500, l: 4, c: 3 },
             { nombre: "Hamburguesa Vegetariana", descripcion: "Medallón de lentejas y vegetales", precio: 9000, l: 4, c: 0 },
-            { nombre: "Lomo Americano", descripcion: "Con menta y jengibre", precio: 2800, l: 4, c: 1 },
+            { nombre: "Lomo Americano", descripcion: "Con cheddar y panceta", precio: 12800, l: 4, c: 1 },
 
             { nombre: "Pizza Calabresa", descripcion: "Con longaniza y muzzarella", precio: 12000, l: 5, c: 3 },
             { nombre: "Pizza Cuatro Quesos", descripcion: "Muzzarella, provolone, azul y parmesano", precio: 12500, l: 5, c: 3 },
-            { nombre: "Lomo con Morron Asado", descripcion: "Para compartir", precio: 4500, l: 5, c: 1 },
+            { nombre: "Lomo con Morrón Asado", descripcion: "Morrón azado", precio: 4500, l: 5, c: 1 },
             { nombre: "Milanesa Suiza", descripcion: "Con jamón y queso gratinado", precio: 11800, l: 5, c: 2 },
         ];
         const datosPlatos = datos.map((d) => ({
