@@ -4,6 +4,8 @@ import { resenas } from "@/datos/resenas";
 import LocalDestacado from "@/components/inicio/LocalDestacado";
 import ListaResenas, { type Orden } from "@/components/inicio/ListaResenas";
 import TarjetaLocal from "@/components/inicio/TarjetaLocal";
+import { platos } from "@/datos/platos";
+import FormularioResena from "@/components/inicio/FormularioResena";
 
 // Inicio. Hoy usa los datos de ejemplo de src/datos/; en la T18 se piden a la API:
 //   GET /locales?categoria=<id>, GET /locales/:id, /locales/:id/destacado y /locales/:id/resenas
@@ -57,7 +59,11 @@ export default async function Inicio({ searchParams }: PageProps<"/">) {
           )}
         </section>
 
-        {/* Dejá tu reseña (T15, Gabi): va acá, como <aside> en la columna de 420 px */}
+        <FormularioResena
+          locales={locales}
+          categorias={categorias}
+          platos={platos}
+        />
       </div>
     </div>
   );
