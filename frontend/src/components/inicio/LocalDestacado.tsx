@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { LocalConPuntaje, PlatoDestacado } from "@/tipos/local";
 import IconoEstrella from "@/components/ui/IconoEstrella";
-import { textoResenas } from "@/lib/formato";
+import { puntaje, textoResenas } from "@/lib/formato";
 
 type LocalDestacadoProps = {
   local: LocalConPuntaje;
@@ -34,7 +34,7 @@ export default function LocalDestacado({ local, destacado, children }: LocalDest
           {local.promedio !== null && (
             <span className="absolute right-3.5 top-3.5 flex items-center gap-1.5 rounded-full bg-verde-monte px-3 py-1.5 text-sm font-bold text-crema xl:hidden">
               <IconoEstrella className="size-[15px]" />
-              {local.promedio.toFixed(1)}
+              {puntaje(local.promedio)}
             </span>
           )}
         </div>
@@ -54,7 +54,7 @@ export default function LocalDestacado({ local, destacado, children }: LocalDest
               {local.promedio !== null && (
                 <span className="hidden flex-none items-center gap-2 rounded-full bg-verde-monte px-3.5 py-2 text-crema xl:flex">
                   <IconoEstrella className="size-[18px]" />
-                  <span className="font-titulo text-[17px] font-bold">{local.promedio.toFixed(1)}</span>
+                  <span className="font-titulo text-[17px] font-bold">{puntaje(local.promedio)}</span>
                   <span className="text-sm opacity-85">· {textoResenas(local.totalResenas)}</span>
                 </span>
               )}
@@ -83,7 +83,7 @@ export default function LocalDestacado({ local, destacado, children }: LocalDest
                 {destacado.promedio !== null && (
                   <span className="ml-auto hidden items-center gap-1 whitespace-nowrap text-sm font-bold text-verde-monte lg:flex">
                     <IconoEstrella className="size-4" />
-                    {destacado.promedio.toFixed(1)} · {destacado.totalResenas}
+                    {puntaje(destacado.promedio)} · {destacado.totalResenas}
                   </span>
                 )}
               </div>

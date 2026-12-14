@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { Categoria } from "@/tipos/categoria";
 import type { LocalConPuntaje } from "@/tipos/local";
 import IconoEstrella from "@/components/ui/IconoEstrella";
-import { textoResenas } from "@/lib/formato";
+import { puntaje, textoResenas } from "@/lib/formato";
 
 type EncabezadoLocalProps = {
   local: LocalConPuntaje;
@@ -39,12 +39,11 @@ export default function EncabezadoLocal({ local, categoria }: EncabezadoLocalPro
         </ol>
       </nav>
 
-      {/* Barra de categorías (T13, Gabi): va acá, debajo de las migas de pan */}
 
       {/* Portada: imagen si el local la tiene; si no, el recuadro del lienzo */}
       <div className="relative flex h-56 flex-col items-center justify-center gap-2 bg-crema-oscura text-carbon-suave sm:h-72 lg:mx-20 lg:h-80 lg:rounded-[28px]">
         {local.portada ? (
-          <Image src={local.portada} alt="" fill priority sizes="(min-width: 1024px) 1280px, 100vw" className="object-cover lg:rounded-[28px]" />
+          <Image src={local.portada} alt="" fill loading="eager" sizes="(min-width: 1024px) 1280px, 100vw" className="object-cover lg:rounded-[28px]" />
         ) : (
           <>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="size-9 lg:size-11">
@@ -92,7 +91,7 @@ export default function EncabezadoLocal({ local, categoria }: EncabezadoLocalPro
             <p className="flex items-baseline gap-2 lg:flex-col lg:gap-0">
               <span className="font-titulo text-xl font-bold lg:text-[34px] lg:leading-none">
                 <span className="sr-only">Puntaje: </span>
-                {local.promedio.toFixed(1)}
+                {puntaje(local.promedio)}
               </span>
               <span className="text-sm opacity-85 lg:text-[15px]">Promedio de {textoResenas(local.totalResenas)}</span>
             </p>

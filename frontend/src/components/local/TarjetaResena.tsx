@@ -1,6 +1,6 @@
 import type { Resena } from "@/tipos/resena";
 import IconoEstrella from "@/components/ui/IconoEstrella";
-import { haceCuanto, iniciales } from "@/lib/formato";
+import { haceCuanto, iniciales, puntaje } from "@/lib/formato";
 
 // Colores de los avatares, como en Inicio (se van turnando)
 const TONOS = ["bg-verde-monte", "bg-terracota-oscura", "bg-carbon-suave"] as const;
@@ -22,7 +22,7 @@ export default function TarjetaResena({ resena, indice }: { resena: Resena; indi
           <p className="flex items-center gap-1 text-sm font-bold text-verde-monte">
             <IconoEstrella className="size-[15px]" />
             <span className="sr-only">Puntuación: </span>
-            {resena.puntuacion.toFixed(1)}
+            {puntaje(resena.puntuacion)}
           </p>
           <time dateTime={resena.createdAt} className="col-span-2 text-[13px] text-carbon-suave @md:order-last @md:ml-auto">
             {haceCuanto(resena.createdAt)}

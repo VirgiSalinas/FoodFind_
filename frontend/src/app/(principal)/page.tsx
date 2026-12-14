@@ -7,6 +7,7 @@ import FormularioResena from "@/components/inicio/FormularioResena";
 import type { PlatoDestacado } from "@/tipos/local";
 import type { Resena } from "@/tipos/resena";
 import {
+  pedirCantidadDeLocales,
   pedirCategorias,
   pedirDestacado,
   pedirLocales,
@@ -39,7 +40,10 @@ export default async function Inicio({ searchParams }: PageProps<"/">) {
     );
   }
 
-  const [principal, ...otros] = await pedirLocalesConPuntaje(categoria._id);
+  const [[principal, ...otros], categoriasConCantidad] = await Promise.all([
+    pedirLocalesConPuntaje(categoria._id),
+    pedirCantidadDeLocales(categorias),
+  ]);
 
   // Destacado y reseñas solo del local principal
   let destacado: PlatoDestacado | undefined;
@@ -51,7 +55,7 @@ export default async function Inicio({ searchParams }: PageProps<"/">) {
   return (
     <div className="flex flex-col">
       <Hero/>
-      <Categorias categorias={categorias} categoriaActivaId={categoria._id} />
+      <Categorias categorias={categoriasConCantidad} categoriaActivaId={categoria._id} />
 
       <div className="grid gap-8 px-5 pb-16 pt-2 lg:grid-cols-[minmax(0,1fr)_420px] lg:items-start lg:px-20">
         <section aria-labelledby="titulo-categoria" className="flex flex-col gap-4 lg:gap-6">
@@ -73,11 +77,11 @@ export default async function Inicio({ searchParams }: PageProps<"/">) {
           )}
 
           {otros.length > 0 && (
-            <section aria-labelledby="titulo-mas-locales" className="hidden flex-col gap-3 lg:flex">
+            <section aria-labelledby="titulo-mas-locales" className="flex flex-col gap-3">
               <h3 id="titulo-mas-locales" className="font-titulo text-xl font-semibold">
                 Más locales de {categoria.nombre.toLowerCase()}
               </h3>
-              <ul className="grid grid-cols-2 gap-4">
+              <ul className="grid gap-3 sm:grid-cols-2 lg:gap-4">
                 {otros.map((local) => (
                   <li key={local._id}>
                     <TarjetaLocal local={local} />

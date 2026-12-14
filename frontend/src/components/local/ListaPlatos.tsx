@@ -1,8 +1,8 @@
 import type { Puntaje } from "@/tipos/local";
 import type { Plato } from "@/tipos/plato";
 import IconoEstrella from "@/components/ui/IconoEstrella";
-import { textoResenas } from "@/lib/formato";
 import { precio } from "@/components/local/formato";
+import { puntaje, textoResenas } from "@/lib/formato";
 
 type PlatoConPuntaje = Plato & Puntaje;
 
@@ -57,7 +57,7 @@ export default function ListaPlatos({ platos, masElegidoId }: ListaPlatosProps) 
                       <span className="flex items-center gap-1 font-titulo font-semibold text-verde-monte lg:text-lg">
                         <IconoEstrella className="size-4" />
                         <span className="sr-only">Puntaje: </span>
-                        {plato.promedio.toFixed(1)}
+                        {puntaje(plato.promedio)}
                       </span>
                       <span className="whitespace-nowrap text-[13px] text-carbon-suave">{textoResenas(plato.totalResenas)}</span>
                     </p>

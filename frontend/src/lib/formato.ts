@@ -34,6 +34,13 @@ export function iniciales(nombre: string): string {
     .toUpperCase();
 }
 
+// 3.78 → "3,8" y 5 → "5,0" (coma decimal y siempre un decimal). La usan todas las pantallas
+const decimal = new Intl.NumberFormat("es-AR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+
+export function puntaje(valor: number): string {
+  return decimal.format(valor);
+}
+
 // 1 → "1 reseña", 235 → "235 reseñas"
 export function textoResenas(cantidad: number): string {
   return cantidad === 1 ? "1 reseña" : `${cantidad} reseñas`;

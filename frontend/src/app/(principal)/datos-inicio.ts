@@ -5,6 +5,7 @@ import type { Local, LocalConPuntaje, PlatoDestacado, Puntaje } from "@/tipos/lo
 import type { Paginado } from "@/tipos/paginacion";
 import type { Plato } from "@/tipos/plato";
 import type { Resena } from "@/tipos/resena";
+import type { CategoriaConConteo } from "@/components/inicio/Categorias";
 
 // Pedidos al Backend de Inicio (T18). Solo se usan en el servidor (page.tsx).
 
@@ -14,6 +15,14 @@ const RESENAS_EN_INICIO = 3;
 export async function pedirCategorias(): Promise<Categoria[]> {
   const { data } = await api.get<Categoria[]>("/categorias");
   return data;
+}
+
+// Cantidad de locales de cada categoría ("4 locales" en las tarjetas de Categorías), todas a la vez
+export async function pedirCantidadDeLocales(categorias: Categoria[]): Promise<CategoriaConConteo[]> {
+  const respuestas = await Promise.all(
+    categorias.map((categoria) => api.get<Local[]>("/locales", { params: { categoria: categoria._id } })),
+  );
+  return categorias.map((categoria, i) => ({ ...categoria, cantidadLocales: respuestas[i].data.length }));
 }
 
 // Todos los locales y todos los platos: los usa el formulario "Dejá tu reseña"
