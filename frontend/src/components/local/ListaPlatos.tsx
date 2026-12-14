@@ -1,19 +1,26 @@
+import type { Categoria } from "@/tipos/categoria";
 import type { Puntaje } from "@/tipos/local";
 import type { Plato } from "@/tipos/plato";
 import IconoEstrella from "@/components/ui/IconoEstrella";
+import IconoCategoria from "@/components/inicio/IconoCategoria";
 import { precio } from "@/components/local/formato";
 import { puntaje, textoResenas } from "@/lib/formato";
+
 
 type PlatoConPuntaje = Plato & Puntaje;
 
 type ListaPlatosProps = {
   platos: PlatoConPuntaje[]; // ya vienen ordenados por puntaje
   masElegidoId?: string;     // el plato con más reseñas lleva la etiqueta "Más elegido"
+  categorias: Categoria[];   // para poner el ícono de la categoría de cada plato
 };
 
 const FOCO = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracota-oscura";
 
-export default function ListaPlatos({ platos, masElegidoId }: ListaPlatosProps) {
+export default function ListaPlatos({ platos, masElegidoId, categorias }: ListaPlatosProps) {
+  // Ícono de la categoría de un plato a partir de su id
+  const iconoDe = (categoriaId: string) =>
+    categorias.find((categoria) => categoria._id === categoriaId)?.icono;
   return (
     <section aria-labelledby="titulo-platos" className="flex flex-col gap-3 lg:gap-4">
       <div className="flex items-baseline justify-between gap-4">
@@ -39,8 +46,10 @@ export default function ListaPlatos({ platos, masElegidoId }: ListaPlatosProps) 
                 key={plato._id}
                 className={`grid grid-cols-[56px_minmax(0,1fr)] gap-x-3 gap-y-3 rounded-[18px] border bg-superficie p-3.5 @2xl:grid-cols-[64px_minmax(0,1fr)_auto] @2xl:items-center @2xl:gap-x-4 lg:rounded-[20px] lg:p-5 ${masElegido ? "border-borde" : "border-crema-oscura"}`}
               >
-                {/* Foto del plato: el Backend todavía no guarda imágenes, va el recuadro del lienzo */}
-                <span aria-hidden="true" className="size-14 rounded-[14px] bg-crema-oscura @2xl:size-16" />
+                {/* El Backend no guarda fotos de platos: en el recuadro va el ícono de su categoría */}
+                <span aria-hidden="true" className="flex size-14 items-center justify-center rounded-[14px] bg-crema-oscura text-terracota-oscura @2xl:size-16">
+                  <IconoCategoria icono={iconoDe(plato.categoria)} className="size-7 @2xl:size-8" />
+                </span>
 
                 <div className="flex min-w-0 flex-col gap-1">
                   <div className="flex flex-col items-start gap-1 @2xl:flex-row @2xl:flex-wrap @2xl:items-center @2xl:gap-2">

@@ -38,7 +38,7 @@ export default function TarjetaMiResena({ resena, onResultado }: TarjetaMiResena
 
   return (
     <article aria-labelledby={tituloId} className="flex flex-col gap-3 rounded-[20px] border border-crema-oscura bg-superficie p-4 lg:rounded-3xl lg:p-7">
-      {/* Foto del plato (el Backend todavía no guarda imágenes: va el recuadro del lienzo), nombre, local y fecha */}
+      {/* Nombre del plato, local y fecha */}
       <div className="flex items-start gap-3 lg:gap-4">
         <span aria-hidden="true" className="size-12 flex-none rounded-[14px] bg-crema-oscura lg:size-14" />
         <div className="flex min-w-0 flex-1 flex-col gap-0.5">
