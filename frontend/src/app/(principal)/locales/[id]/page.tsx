@@ -51,7 +51,7 @@ export default async function DetalleLocal({ params, searchParams }: PageProps<"
 
         <div className="grid gap-8 px-5 lg:grid-cols-[minmax(0,1fr)_420px] lg:items-start lg:px-20">
           <div className="flex min-w-0 flex-col gap-8 lg:gap-10">
-            <ListaPlatos platos={platos} masElegidoId={destacado?.plato._id} />
+            <ListaPlatos platos={platos} masElegidoId={destacado?.plato._id} categorias={categorias} />
             <ResenasDelLocal localId={id} platos={platos} resenas={resenas} filtros={filtros} />
           </div>
 
