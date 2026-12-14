@@ -1,5 +1,5 @@
 type BotonProps = React.ComponentProps<"button"> & {
-  variante?: "primario" | "secundario";
+  variante?: "primario" | "secundario" | "claro";
   cargando?: boolean;
   textoCargando?: string; // en gerundio: "Ingresando…", "Creando cuenta…"
 };
@@ -7,6 +7,8 @@ type BotonProps = React.ComponentProps<"button"> & {
 const VARIANTES = {
   primario: "bg-verde-monte text-crema hover:bg-carbon",
   secundario: "border-[1.5px] border-verde-monte bg-transparent text-verde-monte hover:bg-crema-oscura",
+    // Sobre fondo verde (formulario de reseña)
+  claro: "bg-crema text-verde-monte hover:bg-crema-oscura",
 } as const;
 
 export default function Boton({

@@ -1,7 +1,6 @@
-
 "use client";
 
-import { useState, useActionState } from "react";
+import { useActionState, useEffect, useState } from "react";
 import Link from "next/link";
 
 import { crearResena } from "@/app/(principal)/acciones-resena";
@@ -21,6 +20,8 @@ type FormularioResenaProps = {
     locales: Local[];
     categorias: Categoria[];
     platos: Plato[];
+    // Detalle del local: el local ya viene elegido y no se muestra su selector
+    localFijo?: Local;
 };
 
 const ESTADO_INICIAL: EstadoCrearResena = {
@@ -36,6 +37,7 @@ export default function FormularioResena({
     locales,
     categorias,
     platos,
+    localFijo,
 }: FormularioResenaProps) {
     const usuario = useSesionStore((estado) => estado.usuario);
 
@@ -45,9 +47,33 @@ export default function FormularioResena({
     );
 
     const [platoId, setPlatoId] = useState("");
-    const [localId, setLocalId] = useState("");
+    const [localId, setLocalId] = useState(localFijo?._id ?? "");
     const [categoriaId, setCategoriaId] = useState("");
     const [comentario, setComentario] = useState("");
+
+    useEffect(() => {
+        // "Reseñar" de cada plato (Detalle del local) lleva a #resenar-<id del plato>:
+        // se eligen solos la categoría y el plato, se baja al formulario y queda el foco en la reseña
+        function elegirPlatoDeLaUrl() {
+            const coincidencia = window.location.hash.match(/^#resenar-([0-9a-fA-F]{24})$/);
+            const plato = coincidencia && platos.find((p) => p._id === coincidencia[1]);
+            if (!plato) return;
+
+            setLocalId(plato.local);
+            setCategoriaId(plato.categoria);
+            setPlatoId(plato._id);
+
+            document.getElementById("resenar")?.scrollIntoView({ behavior: "smooth", block: "start" });
+            document.getElementById("resena-comentario")?.focus({ preventScroll: true });
+
+            // Se limpia la URL: así, tocar "Reseñar" del mismo plato otra vez vuelve a funcionar
+            history.replaceState(null, "", window.location.pathname + window.location.search);
+        }
+
+        elegirPlatoDeLaUrl();
+        window.addEventListener("hashchange", elegirPlatoDeLaUrl);
+        return () => window.removeEventListener("hashchange", elegirPlatoDeLaUrl);
+    }, [platos]);
 
     function errorDe(campo: string) {
         return estado.errores.find((error) => error.campo === campo)?.mensaje;
@@ -78,20 +104,26 @@ export default function FormularioResena({
         setPlatoId("");
     }
 
+    // Textos según dónde está el formulario: Inicio o Detalle del local
+    const titulo = localFijo ? `Reseñá un plato de ${localFijo.nombre}` : "Dejá tu reseña";
+    const bajada = localFijo
+        ? "El local ya está elegido. Una reseña por plato."
+        : "Elegí un local y contale a la comunidad qué te pareció su plato.";
+
     // Sin sesión no se permite publicar.
     if (!usuario) {
         return (
             <aside
                 id="resenar"
                 aria-labelledby="titulo-resenar"
-                className="flex flex-col gap-5 rounded-3xl bg-verde-monte p-6 text-crema lg:sticky lg:top-6 lg:rounded-[28px] lg:p-7"
+                className="flex flex-col gap-5 rounded-3xl bg-verde-monte p-6 text-crema scroll-mt-6 lg:sticky lg:top-6 lg:rounded-[28px] lg:p-7"
             >
                 <div className="flex flex-col gap-2">
                     <h2
                         id="titulo-resenar"
                         className="font-titulo text-xl font-semibold lg:text-[26px]"
                     >
-                        Dejá tu reseña
+                        {titulo}
                     </h2>
 
                     <p className="text-sm leading-relaxed opacity-85">
@@ -120,18 +152,18 @@ export default function FormularioResena({
         <aside
             id="resenar"
             aria-labelledby="titulo-resenar"
-            className="flex flex-col gap-5 rounded-3xl bg-verde-monte p-6 text-crema lg:sticky lg:top-6 lg:rounded-[28px] lg:p-7"
+            className="flex flex-col gap-5 rounded-3xl bg-verde-monte p-6 text-crema scroll-mt-6 lg:sticky lg:top-6 lg:rounded-[28px] lg:p-7"
         >
             <div className="flex flex-col gap-2">
                 <h2
                     id="titulo-resenar"
                     className="font-titulo text-xl font-semibold lg:text-[26px]"
                 >
-                    Dejá tu reseña
+                    {titulo}
                 </h2>
 
                 <p className="text-sm leading-relaxed opacity-85">
-                    Elegí un local y contale a la comunidad qué te pareció su plato.
+                    {bajada}
                 </p>
             </div>
 
@@ -142,36 +174,40 @@ export default function FormularioResena({
             )}
 
             <form action={accion} noValidate className="flex flex-col gap-5">
-                {/* Local */}
-                <div className="flex flex-col gap-1.5">
-                    <label htmlFor="resena-local" className="text-sm font-bold">
-                        Local
-                    </label>
+                {/* Local: en el detalle ya está elegido y viaja oculto */}
+                {localFijo ? (
+                    <input type="hidden" name="local" value={localFijo._id} />
+                ) : (
+                    <div className="flex flex-col gap-1.5">
+                        <label htmlFor="resena-local" className="text-sm font-bold">
+                            Local
+                        </label>
 
-                    <select
-                        id="resena-local"
-                        name="local"
-                        value={localId}
-                        onChange={(e) => cambiarLocal(e.target.value)}
-                        aria-invalid={Boolean(errorDe("local"))}
-                        aria-describedby={errorDe("local") ? "resena-local-error" : undefined}
-                        className="h-[50px] w-full min-w-0 rounded-[14px] border border-borde bg-superficie px-3 text-sm text-carbon outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracota-oscura"
-                    >
-                        <option value="">Seleccioná un local</option>
+                        <select
+                            id="resena-local"
+                            name="local"
+                            value={localId}
+                            onChange={(e) => cambiarLocal(e.target.value)}
+                            aria-invalid={Boolean(errorDe("local"))}
+                            aria-describedby={errorDe("local") ? "resena-local-error" : undefined}
+                            className="h-[50px] w-full min-w-0 rounded-[14px] border border-borde bg-superficie px-3 text-sm text-carbon outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracota-oscura"
+                        >
+                            <option value="">Seleccioná un local</option>
 
-                        {locales.map((local) => (
-                            <option key={local._id} value={local._id}>
-                                {local.nombre}
-                            </option>
-                        ))}
-                    </select>
+                            {locales.map((local) => (
+                                <option key={local._id} value={local._id}>
+                                    {local.nombre}
+                                </option>
+                            ))}
+                        </select>
 
-                    {errorDe("local") && (
-                        <p id="resena-local-error" className="text-sm text-error-fondo">
-                            {errorDe("local")}
-                        </p>
-                    )}
-                </div>
+                        {errorDe("local") && (
+                            <p id="resena-local-error" className="text-sm text-error-fondo">
+                                {errorDe("local")}
+                            </p>
+                        )}
+                    </div>
+                )}
 
                 {/* Categoría */}
                 <div className="flex flex-col gap-1.5">
@@ -324,7 +360,8 @@ export default function FormularioResena({
                     type="submit"
                     cargando={isPending}
                     textoCargando="Publicando reseña…"
-                    className="w-full bg-crema text-verde-monte hover:bg-crema-oscura"
+                    variante="claro"
+                    className="w-full"
                 >
                     Publicar reseña
                 </Boton>

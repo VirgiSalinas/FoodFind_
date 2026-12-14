@@ -66,8 +66,7 @@ export default function ListaPlatos({ platos, masElegidoId }: ListaPlatosProps) 
                   )}
                   <p className="ml-auto whitespace-nowrap font-titulo font-semibold @2xl:ml-0 lg:text-lg">{precio(plato.precio)}</p>
                   <a
-                    href="#resenar"
-                    className={`hidden h-11 items-center justify-center rounded-full border-[1.5px] border-verde-monte px-5 text-[15px] font-semibold text-verde-monte hover:bg-crema-oscura @2xl:inline-flex ${FOCO}`}
+                    href={`#resenar-${plato._id}`} className={`hidden h-11 items-center justify-center rounded-full border-[1.5px] border-verde-monte px-5 text-[15px] font-semibold text-verde-monte hover:bg-crema-oscura @2xl:inline-flex ${FOCO}`}
                   >
                     Reseñar<span className="sr-only"> {plato.nombre}</span>
                   </a>
