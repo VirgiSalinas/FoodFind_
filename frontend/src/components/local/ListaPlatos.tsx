@@ -6,7 +6,6 @@ import IconoCategoria from "@/components/inicio/IconoCategoria";
 import { precio } from "@/components/local/formato";
 import { puntaje, textoResenas } from "@/lib/formato";
 
-
 type PlatoConPuntaje = Plato & Puntaje;
 
 type ListaPlatosProps = {
@@ -21,6 +20,7 @@ export default function ListaPlatos({ platos, masElegidoId, categorias }: ListaP
   // Ícono de la categoría de un plato a partir de su id
   const iconoDe = (categoriaId: string) =>
     categorias.find((categoria) => categoria._id === categoriaId)?.icono;
+  
   return (
     <section aria-labelledby="titulo-platos" className="flex flex-col gap-3 lg:gap-4">
       <div className="flex items-baseline justify-between gap-4">
